@@ -3,7 +3,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { WordCard } from '@/lib/types'
-import { getCards } from '@/lib/storage'
 import FlashCard from '@/components/FlashCard'
 import VoiceInput from '@/components/VoiceInput'
 
@@ -21,9 +20,12 @@ export default function PracticePage() {
   const [shake, setShake] = useState(false)
   const [input, setInput] = useState('')
   const [correct, setCorrect] = useState(0)
+  const [hintVisible, setHintVisible] = useState(false)
 
   useEffect(() => {
-    setCards(shuffle(getCards()))
+    fetch('/api/cards')
+      .then((r) => r.json())
+      .then((data) => setCards(shuffle(data)))
   }, [])
 
   const currentCard = cards[index]
@@ -54,16 +56,20 @@ export default function PracticePage() {
       setPhase('question')
       setIsCorrect(null)
       setInput('')
+      setHintVisible(false)
     }
   }
 
   function restart() {
-    setCards(shuffle(getCards()))
+    fetch('/api/cards')
+      .then((r) => r.json())
+      .then((data) => setCards(shuffle(data)))
     setIndex(0)
     setPhase('question')
     setIsCorrect(null)
     setInput('')
     setCorrect(0)
+    setHintVisible(false)
   }
 
   if (cards.length === 0 && phase !== 'done') {
@@ -141,17 +147,32 @@ export default function PracticePage() {
         <div className="flex flex-col items-center gap-4">
           {phase === 'question' ? (
             <>
+              {hintVisible && (
+                <div className="text-center">
+                  <span className="text-lg font-semibold text-blue-600 bg-blue-50 px-4 py-2 rounded-xl">
+                    {currentCard.word}
+                  </span>
+                </div>
+              )}
               <VoiceInput
                 value={input}
                 onChange={setInput}
                 onSubmit={checkAnswer}
               />
-              <button
-                onClick={next}
-                className="text-sm text-gray-400 hover:text-gray-600 underline"
-              >
-                Überspringen
-              </button>
+              <div className="flex gap-4 text-sm">
+                <button
+                  onClick={() => setHintVisible((v) => !v)}
+                  className="text-gray-400 hover:text-blue-500 underline"
+                >
+                  {hintVisible ? 'Hide word' : 'Show word'}
+                </button>
+                <button
+                  onClick={next}
+                  className="text-gray-400 hover:text-gray-600 underline"
+                >
+                  Überspringen
+                </button>
+              </div>
             </>
           ) : (
             <button
