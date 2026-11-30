@@ -9,7 +9,6 @@
     "publish-words": "git add words.md && git commit -m 'add new words' && vercel --prod"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.14.0",
     "next": "16.4.6",
     "next-pwa": "^5.6.0",
     "react": "19.3.0",
