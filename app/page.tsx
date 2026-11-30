@@ -1,69 +1,168 @@
-import Image from "next/image";
+'use client'
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+import { useState, useEffect, useCallback } from 'react'
+import Link from 'next/link'
+import { WordCard } from '@/lib/types'
+import { getCards } from '@/lib/storage'
+import FlashCard from '@/components/FlashCard'
+import VoiceInput from '@/components/VoiceInput'
+
+function shuffle<T>(arr: T[]): T[] {
+  return [...arr].sort(() => Math.random() - 0.5)
+}
+
+type Phase = 'question' | 'revealed' | 'done'
+
+export default function PracticePage() {
+  const [cards, setCards] = useState<WordCard[]>([])
+  const [index, setIndex] = useState(0)
+  const [phase, setPhase] = useState<Phase>('question')
+  const [isCorrect, setIsCorrect] = useState<boolean | null>(null)
+  const [shake, setShake] = useState(false)
+  const [input, setInput] = useState('')
+  const [correct, setCorrect] = useState(0)
+
+  useEffect(() => {
+    setCards(shuffle(getCards()))
+  }, [])
+
+  const currentCard = cards[index]
+
+  const checkAnswer = useCallback(
+    (answer: string) => {
+      if (phase !== 'question' || !currentCard) return
+      const normalized = answer.trim().toLowerCase()
+      const target = currentCard.word.trim().toLowerCase()
+      const ok = normalized === target
+      setIsCorrect(ok)
+      setPhase('revealed')
+      if (ok) {
+        setCorrect((n) => n + 1)
+      } else {
+        setShake(true)
+        setTimeout(() => setShake(false), 600)
+      }
+    },
+    [phase, currentCard]
+  )
+
+  function next() {
+    if (index + 1 >= cards.length) {
+      setPhase('done')
+    } else {
+      setIndex((i) => i + 1)
+      setPhase('question')
+      setIsCorrect(null)
+      setInput('')
+    }
+  }
+
+  function restart() {
+    setCards(shuffle(getCards()))
+    setIndex(0)
+    setPhase('question')
+    setIsCorrect(null)
+    setInput('')
+    setCorrect(0)
+  }
+
+  if (cards.length === 0 && phase !== 'done') {
+    return (
+      <main className="flex flex-col items-center justify-center min-h-dvh gap-6 px-6 text-center">
+        <div className="text-5xl">🇩🇪</div>
+        <h1 className="text-2xl font-bold text-gray-800">Keine Karten vorhanden</h1>
+        <p className="text-gray-500">Add some German words to start practising.</p>
+        <Link
+          href="/words"
+          className="px-6 py-3 bg-blue-600 text-white rounded-xl text-lg font-medium hover:bg-blue-700 transition-colors"
+        >
+          Wörter hinzufügen
+        </Link>
+      </main>
+    )
+  }
+
+  if (phase === 'done') {
+    const total = cards.length
+    const pct = Math.round((correct / total) * 100)
+    return (
+      <main className="flex flex-col items-center justify-center min-h-dvh gap-6 px-6 text-center">
+        <div className="text-6xl">{pct >= 80 ? '🎉' : pct >= 50 ? '👍' : '💪'}</div>
+        <h1 className="text-2xl font-bold text-gray-800">Fertig!</h1>
+        <p className="text-4xl font-bold text-blue-600">
+          {correct} / {total}
+        </p>
+        <p className="text-gray-500">{pct}% richtig</p>
+        <div className="flex gap-3">
+          <button
+            onClick={restart}
+            className="px-6 py-3 bg-blue-600 text-white rounded-xl text-lg font-medium hover:bg-blue-700 transition-colors"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Nochmal
+          </button>
+          <Link
+            href="/words"
+            className="px-6 py-3 border border-gray-300 text-gray-700 rounded-xl text-lg font-medium hover:bg-gray-50 transition-colors"
           >
-            Documentation
-          </a>
+            Wörter
+          </Link>
         </div>
       </main>
-    </div>
-  );
+    )
+  }
+
+  return (
+    <main className="flex flex-col min-h-dvh px-4 py-6 max-w-md mx-auto">
+      <div className="flex items-center justify-between mb-4">
+        <Link href="/words" className="text-gray-400 hover:text-gray-600 text-sm">
+          Wörter
+        </Link>
+        <span className="text-sm text-gray-500 font-medium">
+          {index + 1} / {cards.length}
+        </span>
+        <div className="w-12" />
+      </div>
+
+      <div className="w-full h-1.5 bg-gray-200 rounded-full mb-8 overflow-hidden">
+        <div
+          className="h-full bg-blue-500 rounded-full transition-all duration-300"
+          style={{ width: `${((index + (phase === 'revealed' ? 1 : 0)) / cards.length) * 100}%` }}
+        />
+      </div>
+
+      <div className="flex-1 flex flex-col justify-between gap-6">
+        <FlashCard
+          card={currentCard}
+          revealed={phase === 'revealed'}
+          isCorrect={isCorrect}
+          shake={shake}
+        />
+
+        <div className="flex flex-col items-center gap-4">
+          {phase === 'question' ? (
+            <>
+              <VoiceInput
+                value={input}
+                onChange={setInput}
+                onSubmit={checkAnswer}
+              />
+              <button
+                onClick={next}
+                className="text-sm text-gray-400 hover:text-gray-600 underline"
+              >
+                Überspringen
+              </button>
+            </>
+          ) : (
+            <button
+              onClick={next}
+              className="w-full max-w-sm py-4 bg-blue-600 text-white rounded-xl text-lg font-semibold hover:bg-blue-700 active:scale-95 transition-all"
+            >
+              {index + 1 >= cards.length ? 'Ergebnis ansehen' : 'Weiter →'}
+            </button>
+          )}
+        </div>
+      </div>
+    </main>
+  )
 }
