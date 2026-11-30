@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "publish-words": "git add words.md && git commit -m 'add new words' && vercel --prod"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
