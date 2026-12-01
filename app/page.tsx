@@ -44,7 +44,7 @@ export default function PracticePage() {
   const checkAnswer = useCallback(
     (answer: string) => {
       if (phase !== 'question' || !currentCard) return
-      const ok = isCorrectAnswer(answer, currentCard.word)
+      const ok = isCorrectAnswer(answer, currentCard)
       setIsCorrect(ok)
       setPhase('revealed')
       if (ok) {

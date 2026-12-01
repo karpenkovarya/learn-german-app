@@ -8,6 +8,16 @@ function normalize(text: string): string {
   return answerOf(text).toLowerCase()
 }
 
-export function isCorrectAnswer(answer: string, word: string): boolean {
-  return normalize(answer) === normalize(word)
+/** The words that fill the blanks, in order: "eingerichtet", or "nehmen wahr" for two blanks. */
+export function gapAnswer(gaps: string[]): string {
+  return gaps.join(' ')
+}
+
+// Accepts the words that fill the blank (the form the sentence needs, such as
+// "eingerichtet") or the headword without its meaning (such as "einrichten").
+export function isCorrectAnswer(answer: string, card: { word: string; gaps?: string[] }): boolean {
+  const given = normalize(answer)
+  if (!given) return false
+  const accepted = [card.word, ...(card.gaps?.length ? [gapAnswer(card.gaps)] : [])]
+  return accepted.some((a) => normalize(a) === given)
 }
