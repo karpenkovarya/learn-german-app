@@ -1,6 +1,9 @@
 'use client'
 
 import { WordCard } from '@/lib/types'
+import { Card } from '@/components/lime/ui/card'
+import { Icon, CheckmarkFilled, ErrorFilled } from '@/components/lime/icon'
+import { cn } from '@/lib/lime/utils'
 
 interface FlashCardProps {
   card: WordCard
@@ -16,18 +19,9 @@ function highlight(text: string, phrases: string[]): React.ReactNode {
   const parts = text.split(regex)
   return parts.map((part, i) =>
     phrases.some((p) => p.toLowerCase() === part.toLowerCase()) ? (
-      <span
-        key={i}
-        style={{
-          backgroundColor: '#fde68a',
-          color: '#78350f',
-          borderRadius: '4px',
-          padding: '0 3px',
-          fontWeight: 600,
-        }}
-      >
+      <mark key={i} className="rounded-sm bg-accent-wash px-0.5 font-semibold text-fg">
         {part}
-      </span>
+      </mark>
     ) : (
       part
     )
@@ -35,32 +29,38 @@ function highlight(text: string, phrases: string[]): React.ReactNode {
 }
 
 export default function FlashCard({ card, revealed, isCorrect, shake }: FlashCardProps) {
-  const baseClass =
-    'rounded-2xl p-8 shadow-md min-h-52 flex flex-col justify-center items-center text-center transition-colors duration-300 w-full'
-
-  const colorClass = !revealed
-    ? 'bg-white border border-gray-200'
-    : isCorrect
-    ? 'bg-green-50 border-2 border-green-400'
-    : 'bg-red-50 border-2 border-red-400'
+  const tone = !revealed ? 'bg-surface' : isCorrect ? 'bg-success-tint' : 'bg-danger-tint'
 
   return (
-    <div className={`${baseClass} ${colorClass} ${shake ? 'animate-shake' : ''}`}>
+    <Card
+      className={cn(
+        'min-h-56 justify-center gap-5 p-6 text-center transition-[background-color] duration-(--dur-base) ease-out sm:p-8',
+        tone,
+        shake && 'shake'
+      )}
+      aria-live="polite"
+    >
       {!revealed ? (
-        <p className="text-2xl font-semibold text-gray-800 leading-relaxed">
+        <p className="text-2xl leading-snug font-medium">
           {highlight(card.gapSentence, card.highlights ?? [])}
         </p>
       ) : (
-        <div className="space-y-3">
-          <p className={`text-base font-bold ${isCorrect ? 'text-green-600' : 'text-red-600'}`}>
-            {isCorrect ? '✓ Richtig!' : `✗ Die Antwort war: „${card.word}"`}
+        <>
+          <p
+            className={cn(
+              'inline-flex items-start justify-center gap-2 text-base font-semibold',
+              isCorrect ? 'text-success-text' : 'text-danger-text'
+            )}
+          >
+            <Icon icon={isCorrect ? CheckmarkFilled : ErrorFilled} size={20} className="mt-0.5" />
+            {isCorrect ? 'Richtig' : `Die Antwort war „${card.word}“`}
           </p>
-          <p className="text-2xl font-semibold text-gray-800 leading-relaxed">
+          <p className="text-2xl leading-snug font-medium">
             {highlight(card.germanSentence, [card.word, ...(card.highlights ?? [])])}
           </p>
-          <p className="text-lg text-gray-500 italic">{card.englishTranslation}</p>
-        </div>
+          <p className="text-base text-fg-2">{card.englishTranslation}</p>
+        </>
       )}
-    </div>
+    </Card>
   )
 }

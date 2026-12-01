@@ -3,6 +3,17 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { WordCard } from '@/lib/types'
+import { Button } from '@/components/lime/ui/button'
+import { Skeleton } from '@/components/lime/ui/skeleton'
+import { Empty, EmptyIcon, EmptyTitle, EmptyDescription } from '@/components/lime/ui/empty'
+import { Icon, ArrowRight, Book } from '@/components/lime/icon'
+
+// Grammar notes in words.md mark key words with **bold**.
+function renderNote(note: string): React.ReactNode {
+  return note.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+    i % 2 === 1 ? <strong key={i} className="font-semibold">{part}</strong> : part
+  )
+}
 
 export default function WordsPage() {
   const [cards, setCards] = useState<WordCard[]>([])
@@ -16,39 +27,58 @@ export default function WordsPage() {
   }, [])
 
   return (
-    <main className="flex flex-col min-h-dvh px-4 py-6 max-w-md mx-auto">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-xl font-bold text-gray-800">Meine Wörter</h1>
+    <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col px-4 pb-8 sm:px-6">
+      <header className="sticky top-0 z-10 flex h-14 items-center justify-between gap-2 border-b border-line bg-page sm:mt-4">
+        <h1 className="text-xl leading-tight font-semibold tracking-tight sm:text-2xl">Meine Wörter</h1>
         {cards.length > 0 && (
-          <Link
-            href="/"
-            className="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-medium hover:bg-blue-700 transition-colors"
+          <Button
+            size="sm"
+            nativeButton={false}
+            render={<Link href="/" />}
+            icon={<Icon icon={ArrowRight} size={16} />}
           >
-            Üben →
-          </Link>
+            Üben
+          </Button>
         )}
-      </div>
+      </header>
 
-      <p className="text-sm text-gray-400 mb-4">
-        Add words by editing <code className="bg-gray-100 px-1 rounded">words.md</code> and pushing to git.
+      <p className="pt-4 pb-2 text-sm text-fg-2">
+        Add words by editing <code className="rounded-sm bg-surface-2 px-1">words.md</code> and pushing to git.
       </p>
 
       {loading ? (
-        <div className="flex-1 flex items-center justify-center text-gray-400">Loading…</div>
+        <ul className="flex flex-col divide-y divide-line" aria-busy="true">
+          {[0, 1, 2, 3].map((i) => (
+            <li key={i} className="flex flex-col gap-2 py-4">
+              <Skeleton className="w-1/3" />
+              <Skeleton className="w-full" />
+              <Skeleton className="w-2/3" />
+            </li>
+          ))}
+        </ul>
       ) : cards.length === 0 ? (
-        <div className="flex-1 flex flex-col items-center justify-center gap-3 text-center text-gray-400">
-          <div className="text-4xl">📚</div>
-          <p>No cards yet.</p>
-        </div>
+        <Empty className="flex-1 justify-center">
+          <EmptyIcon>
+            <Icon icon={Book} size={24} />
+          </EmptyIcon>
+          <EmptyTitle>No cards yet</EmptyTitle>
+          <EmptyDescription>Add a word to words.md and redeploy to see it here.</EmptyDescription>
+        </Empty>
       ) : (
-        <ul className="space-y-3">
+        <ul className="flex flex-col divide-y divide-line">
           {cards.map((card) => (
-            <li key={card.id} className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
-              <p className="font-semibold text-gray-800">{card.word}</p>
-              <p className="text-sm text-gray-600 mt-1">{card.germanSentence}</p>
-              <p className="text-sm text-gray-400 italic mt-0.5">{card.englishTranslation}</p>
+            <li key={card.id} className="flex flex-col gap-1 py-4">
+              <p className="text-base font-semibold">{card.word}</p>
+              <p className="text-sm">{card.germanSentence}</p>
+              <p className="text-sm text-fg-2">{card.englishTranslation}</p>
               {card.highlights.length > 0 && (
-                <p className="text-xs text-amber-600 mt-1">highlight: {card.highlights.join(', ')}</p>
+                <p className="mt-1 text-sm text-warn-text">highlight:{' '}
+                  {card.highlights.map((h, i) => (
+                    <span key={i}>
+                      {i > 0 && ', '}
+                      {renderNote(h)}
+                    </span>
+                  ))}</p>
               )}
             </li>
           ))}

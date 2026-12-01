@@ -1,15 +1,14 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist } from 'next/font/google'
+import '@/components/lime/styles.css'
 import './globals.css'
 import ServiceWorkerRegistration from '@/components/ServiceWorkerRegistration'
-
-const geist = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
+import { LimePortalProvider } from '@/lib/lime/portal'
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  themeColor: '#2563eb',
+  // Matches Lime's --page so the status bar blends into the app.
+  themeColor: '#ffffff',
 }
 
 export const metadata: Metadata = {
@@ -25,12 +24,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de" className={`${geist.variable} h-full`}>
+    <html lang="de" className="h-full">
       <head>
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
       </head>
-      <body className="min-h-full bg-gray-50 text-gray-900 font-sans">
-        {children}
+      <body className="lime min-h-full">
+        <LimePortalProvider>
+          <div className="min-h-dvh bg-page text-fg">{children}</div>
+        </LimePortalProvider>
         <ServiceWorkerRegistration />
       </body>
     </html>

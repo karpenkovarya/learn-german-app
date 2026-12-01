@@ -9,16 +9,23 @@
     "publish-words": "git add words.md && git commit -m 'add new words' && vercel --prod"
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@carbon/icons-react": "^11.92.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "next": "16.4.6",
     "next-pwa": "^5.6.0",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "tailwind-merge": "^3.7.2"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^9.39.5",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

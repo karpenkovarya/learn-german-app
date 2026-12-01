@@ -1,6 +1,10 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { Field, FieldLabel, FieldDescription } from '@/components/lime/ui/field'
+import { Input } from '@/components/lime/ui/input'
+import { Button } from '@/components/lime/ui/button'
+import { Icon, Microphone } from '@/components/lime/icon'
 
 interface VoiceInputProps {
   value: string
@@ -12,8 +16,8 @@ interface VoiceInputProps {
 export default function VoiceInput({ value, onChange, onSubmit, disabled }: VoiceInputProps) {
   const [listening, setListening] = useState(false)
   const [voiceSupported, setVoiceSupported] = useState(false)
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const recognitionRef = useRef<any>(null)
-  const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     const supported =
@@ -36,6 +40,7 @@ export default function VoiceInput({ value, onChange, onSubmit, disabled }: Voic
 
     recognition.onstart = () => setListening(true)
     recognition.onend = () => setListening(false)
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     recognition.onresult = (event: any) => {
       const transcript: string = event.results[0][0].transcript.trim()
       onChange(transcript)
@@ -51,44 +56,34 @@ export default function VoiceInput({ value, onChange, onSubmit, disabled }: Voic
   }
 
   return (
-    <div className="flex flex-col items-center gap-4 w-full">
-      {voiceSupported && (
-        <button
-          onClick={startListening}
-          disabled={disabled || listening}
-          aria-label={listening ? 'Listening…' : 'Speak answer'}
-          className={`w-16 h-16 rounded-full text-white text-2xl flex items-center justify-center transition-all shadow-md
-            ${listening
-              ? 'bg-red-500 animate-pulse cursor-not-allowed'
-              : 'bg-blue-600 active:scale-95 hover:bg-blue-700'
-            }
-            ${disabled ? 'opacity-40 cursor-not-allowed' : ''}`}
-        >
-          🎤
-        </button>
-      )}
-
-      <div className="flex gap-2 w-full max-w-sm">
-        <input
-          ref={inputRef}
-          type="text"
+    <Field disabled={disabled} className="w-full">
+      <FieldLabel>Fehlendes Wort</FieldLabel>
+      <div className="flex items-center gap-2">
+        <Input
+          size="lg"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={handleKey}
-          disabled={disabled}
-          placeholder="Wort eingeben…"
+          placeholder="Wort eingeben"
           autoComplete="off"
           autoCapitalize="none"
-          className="flex-1 border border-gray-300 rounded-xl px-4 py-3 text-lg focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-40"
+          spellCheck={false}
+          lang="de"
+          className="flex-1"
         />
-        <button
-          onClick={() => onSubmit(value)}
-          disabled={disabled || !value.trim()}
-          className="px-5 py-3 bg-blue-600 text-white rounded-xl text-lg font-medium active:scale-95 hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
-        >
-          ✓
-        </button>
+        {voiceSupported && (
+          <Button
+            variant="secondary"
+            size="icon-lg"
+            onClick={startListening}
+            pending={listening}
+            aria-label={listening ? 'Hört zu' : 'Antwort sprechen'}
+          >
+            <Icon icon={Microphone} size={20} />
+          </Button>
+        )}
       </div>
-    </div>
+      {listening && <FieldDescription>Hört zu, sprich jetzt</FieldDescription>}
+    </Field>
   )
 }

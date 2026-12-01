@@ -5,6 +5,11 @@ import Link from 'next/link'
 import { WordCard } from '@/lib/types'
 import FlashCard from '@/components/FlashCard'
 import VoiceInput from '@/components/VoiceInput'
+import { Button } from '@/components/lime/ui/button'
+import { Progress } from '@/components/lime/ui/progress'
+import { Skeleton } from '@/components/lime/ui/skeleton'
+import { Empty, EmptyIcon, EmptyTitle, EmptyDescription, EmptyActions } from '@/components/lime/ui/empty'
+import { Icon, ArrowRight, Book, Renew } from '@/components/lime/icon'
 
 function shuffle<T>(arr: T[]): T[] {
   return [...arr].sort(() => Math.random() - 0.5)
@@ -14,6 +19,7 @@ type Phase = 'question' | 'revealed' | 'done'
 
 export default function PracticePage() {
   const [cards, setCards] = useState<WordCard[]>([])
+  const [loading, setLoading] = useState(true)
   const [index, setIndex] = useState(0)
   const [phase, setPhase] = useState<Phase>('question')
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null)
@@ -22,11 +28,15 @@ export default function PracticePage() {
   const [correct, setCorrect] = useState(0)
   const [hintVisible, setHintVisible] = useState(false)
 
-  useEffect(() => {
+  function loadCards() {
+    setLoading(true)
     fetch('/api/cards')
       .then((r) => r.json())
       .then((data) => setCards(shuffle(data)))
-  }, [])
+      .finally(() => setLoading(false))
+  }
+
+  useEffect(loadCards, [])
 
   const currentCard = cards[index]
 
@@ -61,9 +71,7 @@ export default function PracticePage() {
   }
 
   function restart() {
-    fetch('/api/cards')
-      .then((r) => r.json())
-      .then((data) => setCards(shuffle(data)))
+    loadCards()
     setIndex(0)
     setPhase('question')
     setIsCorrect(null)
@@ -72,18 +80,31 @@ export default function PracticePage() {
     setHintVisible(false)
   }
 
+  if (loading && phase !== 'done') {
+    return (
+      <main className="mx-auto flex w-full max-w-md flex-col gap-6 px-4 pt-4 pb-8 sm:px-6 sm:pt-8" aria-busy="true">
+        <Skeleton className="h-2" />
+        <Skeleton shape="block" className="h-56" />
+        <Skeleton className="h-(--control-lg) rounded-field" />
+      </main>
+    )
+  }
+
   if (cards.length === 0 && phase !== 'done') {
     return (
-      <main className="flex flex-col items-center justify-center min-h-dvh gap-6 px-6 text-center">
-        <div className="text-5xl">🇩🇪</div>
-        <h1 className="text-2xl font-bold text-gray-800">Keine Karten vorhanden</h1>
-        <p className="text-gray-500">Add some German words to start practising.</p>
-        <Link
-          href="/words"
-          className="px-6 py-3 bg-blue-600 text-white rounded-xl text-lg font-medium hover:bg-blue-700 transition-colors"
-        >
-          Wörter hinzufügen
-        </Link>
+      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-4 sm:px-6">
+        <Empty>
+          <EmptyIcon>
+            <Icon icon={Book} size={24} />
+          </EmptyIcon>
+          <EmptyTitle>Keine Karten vorhanden</EmptyTitle>
+          <EmptyDescription>Add some German words to start practising.</EmptyDescription>
+          <EmptyActions>
+            <Button size="lg" nativeButton={false} render={<Link href="/words" />}>
+              Wörter hinzufügen
+            </Button>
+          </EmptyActions>
+        </Empty>
       </main>
     )
   }
@@ -92,51 +113,58 @@ export default function PracticePage() {
     const total = cards.length
     const pct = Math.round((correct / total) * 100)
     return (
-      <main className="flex flex-col items-center justify-center min-h-dvh gap-6 px-6 text-center">
-        <div className="text-6xl">{pct >= 80 ? '🎉' : pct >= 50 ? '👍' : '💪'}</div>
-        <h1 className="text-2xl font-bold text-gray-800">Fertig!</h1>
-        <p className="text-4xl font-bold text-blue-600">
-          {correct} / {total}
-        </p>
-        <p className="text-gray-500">{pct}% richtig</p>
-        <div className="flex gap-3">
-          <button
-            onClick={restart}
-            className="px-6 py-3 bg-blue-600 text-white rounded-xl text-lg font-medium hover:bg-blue-700 transition-colors"
-          >
-            Nochmal
-          </button>
-          <Link
-            href="/words"
-            className="px-6 py-3 border border-gray-300 text-gray-700 rounded-xl text-lg font-medium hover:bg-gray-50 transition-colors"
-          >
-            Wörter
-          </Link>
+      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center gap-6 px-4 text-center sm:px-6">
+        <Progress
+          shape="ring"
+          size="lg"
+          value={correct}
+          max={total}
+          label="Richtige Antworten"
+          valueText={`${correct} von ${total} richtig`}
+        >
+          {pct}%
+        </Progress>
+        <div className="flex flex-col gap-2">
+          <h1 className="text-2xl leading-tight font-semibold tracking-tight">Fertig</h1>
+          <p className="text-base text-fg-2">
+            {correct} von {total} richtig
+          </p>
+        </div>
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+          <Button size="lg" onClick={restart} icon={<Icon icon={Renew} size={20} />}>
+            Nochmal üben
+          </Button>
+          <Button size="lg" variant="outline" nativeButton={false} render={<Link href="/words" />}>
+            Wörter ansehen
+          </Button>
         </div>
       </main>
     )
   }
 
+  const answered = index + (phase === 'revealed' ? 1 : 0)
+  const isLast = index + 1 >= cards.length
+
   return (
-    <main className="flex flex-col min-h-dvh px-4 py-6 max-w-md mx-auto">
-      <div className="flex items-center justify-between mb-4">
-        <Link href="/words" className="text-gray-400 hover:text-gray-600 text-sm">
-          Wörter
-        </Link>
-        <span className="text-sm text-gray-500 font-medium">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pt-4 sm:px-6 sm:pt-8">
+      <header className="flex h-14 items-center gap-3">
+        <h1 className="sr-only">Üben</h1>
+        <Progress
+          value={answered}
+          max={cards.length}
+          label="Fortschritt"
+          valueText={`Karte ${index + 1} von ${cards.length}`}
+          className="flex-1"
+        />
+        <span className="text-sm text-fg-2 tabular-nums">
           {index + 1} / {cards.length}
         </span>
-        <div className="w-12" />
-      </div>
+        <Button variant="ghost" size="sm" nativeButton={false} render={<Link href="/words" />}>
+          Wörter
+        </Button>
+      </header>
 
-      <div className="w-full h-1.5 bg-gray-200 rounded-full mb-8 overflow-hidden">
-        <div
-          className="h-full bg-blue-500 rounded-full transition-all duration-300"
-          style={{ width: `${((index + (phase === 'revealed' ? 1 : 0)) / cards.length) * 100}%` }}
-        />
-      </div>
-
-      <div className="flex-1 flex flex-col justify-between gap-6">
+      <div className="flex flex-1 flex-col gap-6 pt-4">
         <FlashCard
           card={currentCard}
           revealed={phase === 'revealed'}
@@ -144,45 +172,41 @@ export default function PracticePage() {
           shake={shake}
         />
 
-        <div className="flex flex-col items-center gap-4">
-          {phase === 'question' ? (
-            <>
-              {hintVisible && (
-                <div className="text-center">
-                  <span className="text-lg font-semibold text-blue-600 bg-blue-50 px-4 py-2 rounded-xl">
-                    {currentCard.word}
-                  </span>
-                </div>
-              )}
-              <VoiceInput
-                value={input}
-                onChange={setInput}
-                onSubmit={checkAnswer}
-              />
-              <div className="flex gap-4 text-sm">
-                <button
-                  onClick={() => setHintVisible((v) => !v)}
-                  className="text-gray-400 hover:text-blue-500 underline"
-                >
-                  {hintVisible ? 'Hide word' : 'Show word'}
-                </button>
-                <button
-                  onClick={next}
-                  className="text-gray-400 hover:text-gray-600 underline"
-                >
-                  Überspringen
-                </button>
-              </div>
-            </>
-          ) : (
-            <button
-              onClick={next}
-              className="w-full max-w-sm py-4 bg-blue-600 text-white rounded-xl text-lg font-semibold hover:bg-blue-700 active:scale-95 transition-all"
-            >
-              {index + 1 >= cards.length ? 'Ergebnis ansehen' : 'Weiter →'}
-            </button>
-          )}
-        </div>
+        {phase === 'question' && (
+          <div className="flex flex-col gap-3">
+            {hintVisible && (
+              <p className="self-center rounded-field bg-surface-2 px-4 py-2 text-lg font-semibold">
+                {currentCard.word}
+              </p>
+            )}
+            <VoiceInput value={input} onChange={setInput} onSubmit={checkAnswer} />
+            <div className="flex justify-center gap-2">
+              <Button variant="ghost" size="sm" onClick={() => setHintVisible((v) => !v)}>
+                {hintVisible ? 'Hide word' : 'Show word'}
+              </Button>
+              <Button variant="ghost" size="sm" onClick={next}>
+                Überspringen
+              </Button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="sticky bottom-0 bg-page pt-3 safe-bottom">
+        {phase === 'question' ? (
+          <Button size="lg" className="w-full" onClick={() => checkAnswer(input)} disabled={!input.trim()}>
+            Antwort prüfen
+          </Button>
+        ) : (
+          <Button
+            size="lg"
+            className="w-full"
+            onClick={next}
+            icon={isLast ? undefined : <Icon icon={ArrowRight} size={20} />}
+          >
+            {isLast ? 'Ergebnis ansehen' : 'Weiter'}
+          </Button>
+        )}
       </div>
     </main>
   )
