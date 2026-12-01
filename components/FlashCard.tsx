@@ -5,6 +5,7 @@ import { Card } from '@/components/lime/ui/card'
 import { Icon, CheckmarkFilled, ErrorFilled } from '@/components/lime/icon'
 import { cn } from '@/lib/lime/utils'
 import { highlight, patternKeywords, renderPattern } from './highlight'
+import { answerOf } from '@/lib/answer'
 
 interface FlashCardProps {
   card: WordCard
@@ -18,6 +19,12 @@ export default function FlashCard({ card, revealed, isCorrect, shake }: FlashCar
 
   const patterns = card.highlights ?? []
   const keywords = patternKeywords(patterns)
+
+  // "eingerichtet (einrichten)", or "nehmen … wahr (wahrnehmen)" for two blanks.
+  const headword = answerOf(card.word)
+  const blank = (card.gaps ?? []).join(' … ')
+  const expected =
+    !blank || blank.toLowerCase() === headword.toLowerCase() ? `„${headword}“` : `„${blank}“ (${headword})`
 
   return (
     <Card
@@ -39,7 +46,7 @@ export default function FlashCard({ card, revealed, isCorrect, shake }: FlashCar
             )}
           >
             <Icon icon={isCorrect ? CheckmarkFilled : ErrorFilled} size={20} className="mt-0.5" />
-            {isCorrect ? 'Richtig' : `Die Antwort war „${card.word}“`}
+            {isCorrect ? 'Richtig' : `Die Antwort war ${expected}`}
           </p>
           <p className="text-2xl leading-snug font-medium">
             {highlight(card.germanSentence, [...(card.gaps ?? [card.word]), ...keywords])}

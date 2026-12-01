@@ -1,6 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import { WordCard } from './types'
+import { answerOf } from './answer'
 
 const BOLD = /\*\*(.+?)\*\*/g
 
@@ -15,11 +16,12 @@ function parseSentence(raw: string, word: string) {
       gaps,
     }
   }
-  const escaped = word.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const answer = answerOf(word)
+  const escaped = answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   return {
     sentence: raw,
     gapSentence: raw.replace(new RegExp(escaped, 'i'), '___'),
-    gaps: [word],
+    gaps: [answer],
   }
 }
 
