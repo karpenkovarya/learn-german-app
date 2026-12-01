@@ -1,6 +1,9 @@
 'use client'
 
 import { WordCard } from '@/lib/types'
+import { Card } from '@/components/lime/ui/card'
+import { Icon, CheckmarkFilled, ErrorFilled } from '@/components/lime/icon'
+import { cn } from '@/lib/lime/utils'
 import { highlight, patternKeywords, renderPattern } from './highlight'
 
 interface FlashCardProps {
@@ -11,42 +14,46 @@ interface FlashCardProps {
 }
 
 export default function FlashCard({ card, revealed, isCorrect, shake }: FlashCardProps) {
-  const baseClass =
-    'rounded-2xl p-8 shadow-md min-h-52 flex flex-col justify-center items-center text-center transition-colors duration-300 w-full'
-
-  const colorClass = !revealed
-    ? 'bg-white border border-gray-200'
-    : isCorrect
-    ? 'bg-green-50 border-2 border-green-400'
-    : 'bg-red-50 border-2 border-red-400'
+  const tone = !revealed ? 'bg-surface' : isCorrect ? 'bg-success-tint' : 'bg-danger-tint'
 
   const patterns = card.highlights ?? []
   const keywords = patternKeywords(patterns)
 
   return (
-    <div className={`${baseClass} ${colorClass} ${shake ? 'animate-shake' : ''}`}>
+    <Card
+      className={cn(
+        'min-h-56 justify-center gap-5 p-6 text-center transition-[background-color] duration-(--dur-base) ease-out sm:p-8',
+        tone,
+        shake && 'shake'
+      )}
+      aria-live="polite"
+    >
       {!revealed ? (
-        <p className="text-2xl font-semibold text-gray-800 leading-relaxed">
-          {highlight(card.gapSentence, keywords)}
-        </p>
+        <p className="text-2xl leading-snug font-medium">{highlight(card.gapSentence, keywords)}</p>
       ) : (
-        <div className="space-y-3">
-          <p className={`text-base font-bold ${isCorrect ? 'text-green-600' : 'text-red-600'}`}>
-            {isCorrect ? '✓ Richtig!' : `✗ Die Antwort war: „${card.word}"`}
+        <>
+          <p
+            className={cn(
+              'inline-flex items-start justify-center gap-2 text-base font-semibold',
+              isCorrect ? 'text-success-text' : 'text-danger-text'
+            )}
+          >
+            <Icon icon={isCorrect ? CheckmarkFilled : ErrorFilled} size={20} className="mt-0.5" />
+            {isCorrect ? 'Richtig' : `Die Antwort war „${card.word}“`}
           </p>
-          <p className="text-2xl font-semibold text-gray-800 leading-relaxed">
+          <p className="text-2xl leading-snug font-medium">
             {highlight(card.germanSentence, [...(card.gaps ?? [card.word]), ...keywords])}
           </p>
-          <p className="text-lg text-gray-500 italic">{card.englishTranslation}</p>
+          <p className="text-base text-fg-2">{card.englishTranslation}</p>
           {patterns.length > 0 && (
-            <ul className="text-base text-gray-700 space-y-1 pt-1">
+            <ul className="flex flex-col gap-1 text-base text-fg-2">
               {patterns.map((p, i) => (
                 <li key={i}>{renderPattern(p)}</li>
               ))}
             </ul>
           )}
-        </div>
+        </>
       )}
-    </div>
+    </Card>
   )
 }

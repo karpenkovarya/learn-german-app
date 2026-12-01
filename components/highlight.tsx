@@ -1,17 +1,9 @@
 import type { ReactNode } from 'react'
 
-const MARK_STYLE = {
-  backgroundColor: '#fde68a',
-  color: '#78350f',
-  borderRadius: '4px',
-  padding: '0 3px',
-  fontWeight: 600,
-}
-
 const BOLD = /\*\*(.+?)\*\*/g
 
 function Mark({ children }: { children: ReactNode }) {
-  return <span style={MARK_STYLE}>{children}</span>
+  return <mark className="rounded-sm bg-accent-wash px-0.5 font-semibold text-fg">{children}</mark>
 }
 
 /** The **bold** parts of grammar patterns, e.g. "sich **zu** + Dat. verpflichten" → ["zu"]. */
