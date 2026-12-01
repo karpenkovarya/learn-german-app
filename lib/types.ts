@@ -4,6 +4,7 @@ export interface WordCard {
   germanSentence: string
   englishTranslation: string
   gapSentence: string
+  gaps: string[]
   highlights: string[]
   createdAt: number
 }

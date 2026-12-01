@@ -3,17 +3,11 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { WordCard } from '@/lib/types'
+import { renderPattern } from '@/components/highlight'
 import { Button } from '@/components/lime/ui/button'
 import { Skeleton } from '@/components/lime/ui/skeleton'
 import { Empty, EmptyIcon, EmptyTitle, EmptyDescription } from '@/components/lime/ui/empty'
 import { Icon, ArrowRight, Book } from '@/components/lime/icon'
-
-// Grammar notes in words.md mark key words with **bold**.
-function renderNote(note: string): React.ReactNode {
-  return note.split(/\*\*(.+?)\*\*/g).map((part, i) =>
-    i % 2 === 1 ? <strong key={i} className="font-semibold">{part}</strong> : part
-  )
-}
 
 export default function WordsPage() {
   const [cards, setCards] = useState<WordCard[]>([])
@@ -72,13 +66,11 @@ export default function WordsPage() {
               <p className="text-sm">{card.germanSentence}</p>
               <p className="text-sm text-fg-2">{card.englishTranslation}</p>
               {card.highlights.length > 0 && (
-                <p className="mt-1 text-sm text-warn-text">highlight:{' '}
-                  {card.highlights.map((h, i) => (
-                    <span key={i}>
-                      {i > 0 && ', '}
-                      {renderNote(h)}
-                    </span>
-                  ))}</p>
+                <ul className="mt-1 flex flex-col gap-0.5 text-sm text-fg-2">
+                  {card.highlights.map((p, i) => (
+                    <li key={i}>{renderPattern(p)}</li>
+                  ))}
+                </ul>
               )}
             </li>
           ))}
