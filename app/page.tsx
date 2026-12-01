@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { WordCard } from '@/lib/types'
+import { isCorrectAnswer } from '@/lib/answer'
 import FlashCard from '@/components/FlashCard'
 import VoiceInput from '@/components/VoiceInput'
 import { Button } from '@/components/lime/ui/button'
@@ -43,9 +44,7 @@ export default function PracticePage() {
   const checkAnswer = useCallback(
     (answer: string) => {
       if (phase !== 'question' || !currentCard) return
-      const normalized = answer.trim().toLowerCase()
-      const target = currentCard.word.trim().toLowerCase()
-      const ok = normalized === target
+      const ok = isCorrectAnswer(answer, currentCard.word)
       setIsCorrect(ok)
       setPhase('revealed')
       if (ok) {
