@@ -2,9 +2,25 @@ import fs from 'fs'
 import path from 'path'
 import { WordCard } from './types'
 
-function makeGapSentence(sentence: string, word: string): string {
+const BOLD = /\*\*(.+?)\*\*/g
+
+// Words wrapped in **…** in words.md are the ones hidden on the card.
+// Falls back to blanking the first occurrence of the headword if nothing is marked.
+function parseSentence(raw: string, word: string) {
+  const gaps = [...raw.matchAll(BOLD)].map((m) => m[1].trim())
+  if (gaps.length) {
+    return {
+      sentence: raw.replace(BOLD, '$1'),
+      gapSentence: raw.replace(BOLD, '___'),
+      gaps,
+    }
+  }
   const escaped = word.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  return sentence.replace(new RegExp(escaped, 'i'), '___')
+  return {
+    sentence: raw,
+    gapSentence: raw.replace(new RegExp(escaped, 'i'), '___'),
+    gaps: [word],
+  }
 }
 
 export function parseWords(): WordCard[] {
@@ -29,17 +45,20 @@ export function parseWords(): WordCard[] {
       const [, key, value] = m
       if (key === 'sentence') sentence = value.trim()
       else if (key === 'translation') translation = value.trim()
-      else if (key === 'highlight') highlights = value.split(',').map((s) => s.trim()).filter(Boolean)
+      else if (key === 'highlight') highlights = value.split('·').map((s) => s.trim()).filter(Boolean)
     }
 
     if (!sentence || !translation) continue
 
+    const parsed = parseSentence(sentence, word)
+
     cards.push({
       id: word,
       word,
-      germanSentence: sentence,
+      germanSentence: parsed.sentence,
       englishTranslation: translation,
-      gapSentence: makeGapSentence(sentence, word),
+      gapSentence: parsed.gapSentence,
+      gaps: parsed.gaps,
       highlights,
       createdAt: 0,
     })
