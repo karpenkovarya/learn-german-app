@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { WordCard } from '@/lib/types'
+import { renderPattern } from '@/components/highlight'
 
 export default function WordsPage() {
   const [cards, setCards] = useState<WordCard[]>([])
@@ -48,7 +49,11 @@ export default function WordsPage() {
               <p className="text-sm text-gray-600 mt-1">{card.germanSentence}</p>
               <p className="text-sm text-gray-400 italic mt-0.5">{card.englishTranslation}</p>
               {card.highlights.length > 0 && (
-                <p className="text-xs text-amber-600 mt-1">highlight: {card.highlights.join(', ')}</p>
+                <ul className="text-xs text-gray-600 mt-1 space-y-0.5">
+                  {card.highlights.map((p, i) => (
+                    <li key={i}>{renderPattern(p)}</li>
+                  ))}
+                </ul>
               )}
             </li>
           ))}

@@ -1,37 +1,13 @@
 'use client'
 
 import { WordCard } from '@/lib/types'
+import { highlight, patternKeywords, renderPattern } from './highlight'
 
 interface FlashCardProps {
   card: WordCard
   revealed: boolean
   isCorrect: boolean | null
   shake: boolean
-}
-
-function highlight(text: string, phrases: string[]): React.ReactNode {
-  if (!phrases.length) return text
-  const escaped = phrases.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
-  const regex = new RegExp(`(${escaped.join('|')})`, 'gi')
-  const parts = text.split(regex)
-  return parts.map((part, i) =>
-    phrases.some((p) => p.toLowerCase() === part.toLowerCase()) ? (
-      <span
-        key={i}
-        style={{
-          backgroundColor: '#fde68a',
-          color: '#78350f',
-          borderRadius: '4px',
-          padding: '0 3px',
-          fontWeight: 600,
-        }}
-      >
-        {part}
-      </span>
-    ) : (
-      part
-    )
-  )
 }
 
 export default function FlashCard({ card, revealed, isCorrect, shake }: FlashCardProps) {
@@ -44,11 +20,14 @@ export default function FlashCard({ card, revealed, isCorrect, shake }: FlashCar
     ? 'bg-green-50 border-2 border-green-400'
     : 'bg-red-50 border-2 border-red-400'
 
+  const patterns = card.highlights ?? []
+  const keywords = patternKeywords(patterns)
+
   return (
     <div className={`${baseClass} ${colorClass} ${shake ? 'animate-shake' : ''}`}>
       {!revealed ? (
         <p className="text-2xl font-semibold text-gray-800 leading-relaxed">
-          {highlight(card.gapSentence, card.highlights ?? [])}
+          {highlight(card.gapSentence, keywords)}
         </p>
       ) : (
         <div className="space-y-3">
@@ -56,9 +35,16 @@ export default function FlashCard({ card, revealed, isCorrect, shake }: FlashCar
             {isCorrect ? '✓ Richtig!' : `✗ Die Antwort war: „${card.word}"`}
           </p>
           <p className="text-2xl font-semibold text-gray-800 leading-relaxed">
-            {highlight(card.germanSentence, [card.word, ...(card.highlights ?? [])])}
+            {highlight(card.germanSentence, [...(card.gaps ?? [card.word]), ...keywords])}
           </p>
           <p className="text-lg text-gray-500 italic">{card.englishTranslation}</p>
+          {patterns.length > 0 && (
+            <ul className="text-base text-gray-700 space-y-1 pt-1">
+              {patterns.map((p, i) => (
+                <li key={i}>{renderPattern(p)}</li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
     </div>
