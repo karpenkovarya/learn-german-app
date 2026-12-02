@@ -18,11 +18,6 @@
 - translation: I have to memorize the new vocabulary by Friday.
 - highlight: sich (**Dat.**) etwas einprägen
 
-## einprägen (to impress on someone)
-- sentence: Unsere Lehrerin hat uns **eingeprägt**, die Artikel immer mitzulernen.
-- translation: Our teacher drilled into us that we should always learn the articles too.
-- highlight: jemandem (**Dat.**) etwas einprägen
-
 ## verschieben (to postpone)
 - sentence: Können wir unser Treffen auf nächsten Dienstag **verschieben**?
 - translation: Can we postpone our meeting to next Tuesday?
@@ -53,10 +48,6 @@
 - sentence: Ich kann seine ständige Kritik nicht mehr **ertragen**.
 - translation: I can't bear his constant criticism anymore.
 
-## engagiert (committed, dedicated)
-- sentence: Sie ist eine sehr **engagierte** Lehrerin, die sich viel Zeit für ihre Schüler nimmt.
-- translation: She's a very dedicated teacher who takes a lot of time for her students.
-
 ## sich engagieren (to get involved)
 - sentence: Mein Nachbar **engagiert** sich seit Jahren ehrenamtlich für Geflüchtete.
 - translation: My neighbor has been volunteering to help refugees for years.
@@ -70,14 +61,14 @@
 - sentence: Unsere Babysitterin ist absolut **zuverlässig**, sie kommt nie zu spät.
 - translation: Our babysitter is completely reliable; she's never late.
 
-## die Folge, die Folgen
+## die Folgen
 - sentence: Diese Entscheidung wird ernste **Folgen** für das ganze Team haben.
 - translation: This decision will have serious consequences for the whole team.
 - highlight: Folgen **für** + Akk. haben · etwas **zur** Folge haben
 
-## eine entsprechende Vereinbarung
-- sentence: Wenn Sie regelmäßig im Homeoffice arbeiten möchten, müssen wir eine **entsprechende Vereinbarung** treffen.
-- translation: If you want to work from home regularly, we'll need to make an agreement to that effect.
+## die Vereinbarung
+- sentence: Wenn Sie regelmäßig im Homeoffice arbeiten möchten, müssen wir eine **Vereinbarung** treffen.
+- translation: If you want to work from home regularly, we'll need to make an agreement.
 - highlight: eine Vereinbarung **treffen**
 
 ## ausdrücklich
@@ -128,15 +119,6 @@
 ## einrichten (to set up)
 - sentence: Kannst du mir helfen, das neue E-Mail-Konto **einzurichten**?
 - translation: Can you help me set up the new email account?
-
-## es sich einrichten (to arrange it)
-- sentence: Ich kann es mir **einrichten**, am Donnerstag vorbeizukommen.
-- translation: I can arrange to come by on Thursday.
-- highlight: es sich (**Dat.**) einrichten können
-
-## fehlen (to be missing)
-- sentence: In meinem Antrag **fehlt** noch eine Unterschrift.
-- translation: A signature is still missing from my application.
 
 ## fehlen (to miss someone)
 - sentence: Du **fehlst** mir sehr.
@@ -193,10 +175,6 @@
 - sentence: Die Gastgeberin hat uns sehr herzlich **empfangen**.
 - translation: The host welcomed us very warmly.
 
-## empfangen (to receive a signal)
-- sentence: Hier im Keller **empfange** ich leider kein Netz.
-- translation: Unfortunately, I don't get any signal down here in the basement.
-
 ## die Anerkennung (recognition, appreciation)
 - sentence: Sie hat für ihre Arbeit endlich die **Anerkennung** bekommen, die sie verdient.
 - translation: She finally got the recognition she deserves for her work.
@@ -214,7 +192,7 @@
 - sentence: Bei dieser Stelle werden Bewerber mit Berufserfahrung **bevorzugt**.
 - translation: For this position, applicants with work experience are preferred.
 
-## der Vorschlag, die Vorschläge
+## der Vorschlag
 - sentence: Darf ich einen **Vorschlag** machen? Wir könnten das Treffen online abhalten.
 - translation: May I make a suggestion? We could hold the meeting online.
 - highlight: einen Vorschlag **machen** · ein Vorschlag **für** + Akk.
@@ -240,11 +218,6 @@
 - sentence: Es ist mir nicht **entgangen**, dass du in letzter Zeit sehr müde bist.
 - translation: It hasn't escaped my notice that you've been very tired lately.
 - highlight: jemandem (**Dat.**) entgehen · Perfekt mit **sein**
-
-## entgehen (to escape, to avoid)
-- sentence: Der Radfahrer ist nur knapp einem Unfall **entgangen**.
-- translation: The cyclist only narrowly avoided an accident.
-- highlight: einer Sache (**Dat.**) entgehen
 
 ## vorhaben
 - sentence: Ich **habe** **vor**, im Frühling eine eigene Ausstellung zu organisieren.
