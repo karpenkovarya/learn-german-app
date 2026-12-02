@@ -28,6 +28,7 @@ export default function PracticePage() {
   const [input, setInput] = useState('')
   const [correct, setCorrect] = useState(0)
   const [hintVisible, setHintVisible] = useState(false)
+  const [retried, setRetried] = useState(false)
 
   function loadCards() {
     setLoading(true)
@@ -47,14 +48,14 @@ export default function PracticePage() {
       const ok = isCorrectAnswer(answer, currentCard)
       setIsCorrect(ok)
       setPhase('revealed')
-      if (ok) {
-        setCorrect((n) => n + 1)
-      } else {
+      // Only the first attempt at a card counts toward the score.
+      if (ok && !retried) setCorrect((n) => n + 1)
+      if (!ok) {
         setShake(true)
         setTimeout(() => setShake(false), 600)
       }
     },
-    [phase, currentCard]
+    [phase, currentCard, retried]
   )
 
   function next() {
@@ -66,7 +67,17 @@ export default function PracticePage() {
       setIsCorrect(null)
       setInput('')
       setHintVisible(false)
+      setRetried(false)
     }
+  }
+
+  // Show the same card again, unanswered.
+  function retry() {
+    setPhase('question')
+    setIsCorrect(null)
+    setInput('')
+    setHintVisible(false)
+    setRetried(true)
   }
 
   function restart() {
@@ -145,7 +156,7 @@ export default function PracticePage() {
   const isLast = index + 1 >= cards.length
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pt-4 sm:px-6 sm:pt-8">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pt-4 pb-8 sm:px-6 sm:pt-8">
       <header className="flex h-14 items-center gap-3">
         <h1 className="sr-only">Üben</h1>
         <Progress
@@ -179,6 +190,9 @@ export default function PracticePage() {
               </p>
             )}
             <VoiceInput value={input} onChange={setInput} onSubmit={checkAnswer} />
+            <Button size="lg" className="w-full" onClick={() => checkAnswer(input)} disabled={!input.trim()}>
+              Antwort prüfen
+            </Button>
             <div className="flex justify-center gap-2">
               <Button variant="ghost" size="sm" onClick={() => setHintVisible((v) => !v)}>
                 {hintVisible ? 'Hide word' : 'Show word'}
@@ -189,22 +203,27 @@ export default function PracticePage() {
             </div>
           </div>
         )}
-      </div>
 
-      <div className="sticky bottom-0 bg-page pt-3 safe-bottom">
-        {phase === 'question' ? (
-          <Button size="lg" className="w-full" onClick={() => checkAnswer(input)} disabled={!input.trim()}>
-            Antwort prüfen
-          </Button>
-        ) : (
-          <Button
-            size="lg"
-            className="w-full"
-            onClick={next}
-            icon={isLast ? undefined : <Icon icon={ArrowRight} size={20} />}
-          >
-            {isLast ? 'Ergebnis ansehen' : 'Weiter'}
-          </Button>
+        {phase === 'revealed' && (
+          <div className="flex flex-col gap-2">
+            <Button
+              size="lg"
+              className="w-full"
+              onClick={next}
+              icon={isLast ? undefined : <Icon icon={ArrowRight} size={20} />}
+            >
+              {isLast ? 'Ergebnis ansehen' : 'Weiter'}
+            </Button>
+            <Button
+              size="lg"
+              variant="secondary"
+              className="w-full"
+              onClick={retry}
+              icon={<Icon icon={Renew} size={20} />}
+            >
+              Nochmal versuchen
+            </Button>
+          </div>
         )}
       </div>
     </main>
