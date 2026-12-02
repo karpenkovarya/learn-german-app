@@ -16,8 +16,3 @@
 @media (prefers-reduced-motion: reduce) {
   .shake { animation: none; }
 }
-
-/* Sticky phone action: keep clear of the iOS home bar. */
-.safe-bottom {
-  padding-bottom: max(1rem, env(safe-area-inset-bottom));
-}
