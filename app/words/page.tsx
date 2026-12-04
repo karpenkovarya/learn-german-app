@@ -9,6 +9,13 @@ import { Skeleton } from '@/components/lime/ui/skeleton'
 import { Empty, EmptyIcon, EmptyTitle, EmptyDescription } from '@/components/lime/ui/empty'
 import { Icon, ArrowRight, Book } from '@/components/lime/icon'
 
+// Cards grouped by deck, decks in the order they appear in words.md.
+function groupByDeck(cards: WordCard[]): [string, WordCard[]][] {
+  const groups = new Map<string, WordCard[]>()
+  for (const c of cards) groups.set(c.deck, [...(groups.get(c.deck) ?? []), c])
+  return [...groups]
+}
+
 export default function WordsPage() {
   const [cards, setCards] = useState<WordCard[]>([])
   const [loading, setLoading] = useState(true)
@@ -59,22 +66,31 @@ export default function WordsPage() {
           <EmptyDescription>Add a word to words.md and redeploy to see it here.</EmptyDescription>
         </Empty>
       ) : (
-        <ul className="flex flex-col divide-y divide-line">
-          {cards.map((card) => (
-            <li key={card.id} className="flex flex-col gap-1 py-4">
-              <p className="text-base font-semibold">{card.word}</p>
-              <p className="text-sm">{card.germanSentence}</p>
-              <p className="text-sm text-fg-2">{card.englishTranslation}</p>
-              {card.highlights.length > 0 && (
-                <ul className="mt-1 flex flex-col gap-0.5 text-sm text-fg-2">
-                  {card.highlights.map((p, i) => (
-                    <li key={i}>{renderPattern(p)}</li>
-                  ))}
-                </ul>
-              )}
-            </li>
+        <div className="flex flex-col gap-6">
+          {groupByDeck(cards).map(([deck, deckCards]) => (
+            <section key={deck} className="flex flex-col">
+              <h2 className="pt-4 text-lg leading-tight font-semibold">
+                {deck} <span className="text-sm font-normal text-fg-2">· {deckCards.length}</span>
+              </h2>
+              <ul className="flex flex-col divide-y divide-line">
+                {deckCards.map((card) => (
+                  <li key={card.id} className="flex flex-col gap-1 py-4">
+                    <p className="text-base font-semibold">{card.word}</p>
+                    <p className="text-sm">{card.germanSentence}</p>
+                    <p className="text-sm text-fg-2">{card.englishTranslation}</p>
+                    {card.highlights.length > 0 && (
+                      <ul className="mt-1 flex flex-col gap-0.5 text-sm text-fg-2">
+                        {card.highlights.map((p, i) => (
+                          <li key={i}>{renderPattern(p)}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
       )}
     </main>
   )

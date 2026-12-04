@@ -1,3 +1,4 @@
+# Deck 1
 
 ## verpflichten (to oblige)
 - sentence: Als Arbeitgeber sind Sie gesetzlich dazu **verpflichtet**, Ihre Mitarbeiter zu versichern.
@@ -48,15 +49,6 @@
 - sentence: Ich kann seine ständige Kritik nicht mehr **ertragen**.
 - translation: I can't bear his constant criticism anymore.
 
-## sich engagieren (to get involved)
-- sentence: Mein Nachbar **engagiert** sich seit Jahren ehrenamtlich für Geflüchtete.
-- translation: My neighbor has been volunteering to help refugees for years.
-- highlight: sich **für** + Akk. engagieren
-
-## engagieren (to hire)
-- sentence: Für die Feier haben wir eine Jazzband **engagiert**.
-- translation: We hired a jazz band for the party.
-
 ## zuverlässig
 - sentence: Unsere Babysitterin ist absolut **zuverlässig**, sie kommt nie zu spät.
 - translation: Our babysitter is completely reliable; she's never late.
@@ -96,11 +88,6 @@
 ## entlassen (to lay off, to fire)
 - sentence: Wegen der Krise musste die Firma 200 Mitarbeiter **entlassen**.
 - translation: Because of the crisis, the company had to lay off 200 employees.
-
-## entlassen (to discharge from hospital)
-- sentence: Meine Mutter wird morgen aus dem Krankenhaus **entlassen**.
-- translation: My mother is being discharged from hospital tomorrow.
-- highlight: **aus** + Dat. entlassen werden
 
 ## beeindruckend
 - sentence: Es ist **beeindruckend**, wie schnell du Deutsch gelernt hast.
@@ -143,6 +130,8 @@
 - sentence: Er sprach so schnell, dass ich dem Vortrag kaum **folgen** konnte.
 - translation: He spoke so fast that I could hardly follow the talk.
 - highlight: etwas (**Dat.**) folgen können
+
+# Deck 2
 
 ## zuhören
 - sentence: **Hör** mir bitte **zu**, das ist wichtig!
@@ -188,10 +177,6 @@
 - sentence: Ich **bevorzuge** Zugreisen, weil ich unterwegs lesen kann.
 - translation: I prefer traveling by train because I can read on the way.
 
-## bevorzugen (to give preference to)
-- sentence: Bei dieser Stelle werden Bewerber mit Berufserfahrung **bevorzugt**.
-- translation: For this position, applicants with work experience are preferred.
-
 ## der Vorschlag
 - sentence: Darf ich einen **Vorschlag** machen? Wir könnten das Treffen online abhalten.
 - translation: May I make a suggestion? We could hold the meeting online.
@@ -215,8 +200,8 @@
 - highlight: sich (**Dat.**) etwas entgehen lassen
 
 ## entgehen (to escape someone's notice)
-- sentence: Es ist mir nicht **entgangen**, dass du in letzter Zeit sehr müde bist.
-- translation: It hasn't escaped my notice that you've been very tired lately.
+- sentence: Es ist mir **entgangen**, dass du in letzter Zeit sehr müde bist.
+- translation: It escaped my notice that you've been very tired lately.
 - highlight: jemandem (**Dat.**) entgehen · Perfekt mit **sein**
 
 ## vorhaben
@@ -284,6 +269,8 @@
 - translation: The talk gives a good overview of Berlin's history.
 - highlight: einen Überblick **über** + Akk.
 
+# Deck 3
+
 ## den Überblick verlieren (to lose track)
 - sentence: Bei all den Formularen habe ich völlig den **Überblick** verloren.
 - translation: With all these forms, I've completely lost track.
@@ -309,10 +296,6 @@
 - sentence: Wir haben Ihre Bewerbung **erhalten** und melden uns in Kürze bei Ihnen.
 - translation: We have received your application and will be in touch shortly.
 
-## erhalten (to preserve)
-- sentence: Das alte Gebäude soll unbedingt **erhalten** bleiben.
-- translation: The old building must be preserved at all costs.
-
 ## einteilen (to divide)
 - sentence: Die Lehrerin hat die Klasse in vier Gruppen **eingeteilt**.
 - translation: The teacher divided the class into four groups.
@@ -332,10 +315,6 @@
 - sentence: Sie hat **sich geweigert**, den Vertrag zu unterschreiben.
 - translation: She refused to sign the contract.
 
-## wiegen
-- sentence: Der Koffer **wiegt** fast 25 Kilo.
-- translation: The suitcase weighs almost 25 kilos.
-
 ## verzichten
 - sentence: Auf meinen Morgenkaffee könnte ich nie **verzichten**.
 - translation: I could never do without my morning coffee.
@@ -354,11 +333,6 @@
 ## es sich anders überlegen (to change your mind)
 - sentence: Hast du es dir anders **überlegt**?
 - translation: Have you changed your mind?
-
-## überlegen (superior, adjective)
-- sentence: Sie ist ihm in Mathe weit **überlegen**.
-- translation: She's far superior to him in maths.
-- highlight: jemandem (**Dat.**) überlegen sein
 
 ## vermeiden
 - sentence: Um Missverständnisse zu **vermeiden**, schicke ich Ihnen alles noch einmal schriftlich.
@@ -421,3 +395,343 @@
 - sentence: Der neue Kollege hat **sich** schnell ins Team **eingefügt**.
 - translation: The new colleague fitted into the team quickly.
 - highlight: sich **in** + Akk. einfügen
+
+# Deck 4
+
+## die Vielfalt
+- sentence: Berlin ist bekannt für seine kulturelle **Vielfalt**.
+- translation: Berlin is known for its cultural diversity.
+- highlight: eine Vielfalt **an** + Dat.
+
+## aufregend
+- sentence: Der erste Tag in der neuen Stadt war unglaublich **aufregend**.
+- translation: The first day in the new city was incredibly exciting.
+
+## zusammenstellen
+- sentence: Ich habe eine Liste mit allen wichtigen Vokabeln **zusammengestellt**.
+- translation: I've put together a list of all the important vocabulary.
+
+## verlangen (to demand, to ask for, to charge)
+- sentence: Der Vermieter **verlangt** drei Monatsmieten als Kaution.
+- translation: The landlord is asking for three months' rent as a deposit.
+- highlight: etwas **von** + Dat. verlangen
+
+## verlangen (to require)
+- sentence: Diese Stelle **verlangt** viel Flexibilität und Geduld.
+- translation: This job requires a lot of flexibility and patience.
+
+## verlangen nach (to ask for someone)
+- sentence: Am Telefon hat jemand nach Ihnen **verlangt**.
+- translation: Someone on the phone asked for you.
+- highlight: **nach** + Dat. verlangen
+
+## behalten (to keep)
+- sentence: **Behalten** Sie den Rest!
+- translation: Keep the change!
+
+## behalten (to remember)
+- sentence: Ich kann Namen leider sehr schlecht **behalten**.
+- translation: Unfortunately, I'm very bad at remembering names.
+
+## für sich behalten (to keep to yourself)
+- sentence: Kannst du das bitte für dich **behalten**?
+- translation: Can you please keep that to yourself?
+- highlight: etwas **für** sich behalten
+
+## der Beschluss, die Beschlüsse
+- sentence: Der Stadtrat hat einen **Beschluss** über den neuen Radweg gefasst.
+- translation: The city council passed a resolution on the new cycle path.
+- highlight: einen Beschluss **fassen** · der Beschluss **über** + Akk.
+
+## der Ablauf (process, procedure)
+- sentence: Können Sie mir kurz den **Ablauf** des Bewerbungsverfahrens erklären?
+- translation: Could you briefly explain how the application process works?
+
+## der Ablauf (expiry, end of a period)
+- sentence: Nach **Ablauf** der Frist können keine Anträge mehr eingereicht werden.
+- translation: Once the deadline has passed, applications can no longer be submitted.
+- highlight: **nach** Ablauf + Gen.
+
+## erfahren (to find out, to hear about)
+- sentence: Wie hast du von der Ausstellung **erfahren**?
+- translation: How did you hear about the exhibition?
+- highlight: **von** + Dat. erfahren
+
+## erfahren (experienced, adjective)
+- sentence: Wir suchen eine **erfahrene** Grafikdesignerin mit eigenem Portfolio.
+- translation: We're looking for an experienced graphic designer with her own portfolio.
+
+## sachlich (objective, matter-of-fact)
+- sentence: Bitte bleiben Sie **sachlich**, wir wollen das Problem gemeinsam lösen.
+- translation: Please stay objective; we want to solve the problem together.
+
+## sachlich (plain, functional)
+- sentence: Die Wohnung ist modern und sehr **sachlich** eingerichtet.
+- translation: The flat is furnished in a modern, very functional style.
+
+## der Inhalt (contents)
+- sentence: Der **Inhalt** des Pakets war leider beschädigt.
+- translation: Unfortunately, the contents of the parcel were damaged.
+
+## der Inhalt (content, subject matter)
+- sentence: Können Sie den **Inhalt** des Textes kurz zusammenfassen?
+- translation: Can you briefly summarize the content of the text?
+
+## verwenden (to use)
+- sentence: Für meine Collagen **verwende** ich alte Zeitungen und Fotos.
+- translation: I use old newspapers and photos for my collages.
+- highlight: etwas **für** + Akk. verwenden
+
+## verwenden (to spend time or effort)
+- sentence: Sie hat viel Zeit auf die Vorbereitung **verwendet**.
+- translation: She spent a lot of time on the preparation.
+- highlight: Zeit/Mühe **auf** + Akk. verwenden
+
+## wiedergeben (to reproduce in words)
+- sentence: **Geben** Sie den Inhalt des Textes mit eigenen Worten **wieder**.
+- translation: Summarize the content of the text in your own words.
+
+## wiedergeben (to capture, to reflect)
+- sentence: Das Foto **gibt** die Stimmung des Abends perfekt **wieder**.
+- translation: The photo captures the mood of the evening perfectly.
+
+## wiedergeben (to play back)
+- sentence: Das Video kann nicht **wiedergegeben** werden.
+- translation: The video can't be played.
+
+## bewerten
+- sentence: Ich habe das Café mit fünf Sternen **bewertet**.
+- translation: I gave the café five stars.
+- highlight: etwas **mit** + Dat. bewerten
+
+## die Aussage (statement)
+- sentence: Ich stimme dieser **Aussage** nur teilweise zu.
+- translation: I only partly agree with this statement.
+- highlight: einer Aussage (**Dat.**) zustimmen
+
+## die Aussage (message of a work)
+- sentence: Was ist eigentlich die **Aussage** des Films?
+- translation: What is the film's message, actually?
+
+# Deck 5
+
+## die Aussage (testimony)
+- sentence: Die Zeugin hat bei der Polizei eine **Aussage** gemacht.
+- translation: The witness made a statement to the police.
+- highlight: eine Aussage **machen**
+
+## vermuten
+- sentence: Ich **vermute**, dass der Zug wieder Verspätung hat.
+- translation: I suspect the train is late again.
+
+## sich durchsetzen (to assert yourself)
+- sentence: In großen Teams muss man **sich** manchmal **durchsetzen** können.
+- translation: In big teams, you sometimes need to be able to assert yourself.
+
+## sich durchsetzen (to prevail, to win out)
+- sentence: Sie konnte **sich** gegen 200 andere Bewerber **durchsetzen**.
+- translation: She beat 200 other applicants to it.
+- highlight: sich **gegen** + Akk. durchsetzen
+
+## durchsetzen (to enforce, to push through)
+- sentence: Die Stadt will das Rauchverbot strenger **durchsetzen**.
+- translation: The city wants to enforce the smoking ban more strictly.
+
+## sich beschweren
+- sentence: Ich habe **mich** beim Vermieter über die kaputte Heizung **beschwert**.
+- translation: I complained to the landlord about the broken heating.
+- highlight: sich **über** + Akk. beschweren · sich **bei** + Dat. beschweren
+
+## sich absprechen (to coordinate, to agree)
+- sentence: Ich muss **mich** erst mit meinem Team **absprechen**, bevor ich zusage.
+- translation: I need to check with my team first before I say yes.
+- highlight: sich **mit** + Dat. absprechen
+
+## absprechen (to deny someone something)
+- sentence: Man kann ihr das Talent nicht **absprechen**.
+- translation: You can't deny she has talent.
+- highlight: jemandem (**Dat.**) etwas absprechen
+
+## sich verabreden
+- sentence: Ich habe **mich** mit einer Freundin zum Kaffee **verabredet**.
+- translation: I've arranged to meet a friend for coffee.
+- highlight: sich **mit** + Dat. verabreden · sich **zu** + Dat. verabreden
+
+## sich verabschieden (to say goodbye)
+- sentence: Am Bahnhof haben wir **uns** von unseren Freunden **verabschiedet**.
+- translation: We said goodbye to our friends at the station.
+- highlight: sich **von** + Dat. verabschieden
+
+## verabschieden (to see someone off)
+- sentence: Nach dreißig Jahren wurde sie mit einer großen Feier in den Ruhestand **verabschiedet**.
+- translation: After thirty years, she was given a big farewell party for her retirement.
+
+## verabschieden (to pass a law)
+- sentence: Der Bundestag hat das Gesetz **verabschiedet**.
+- translation: The Bundestag passed the law.
+
+## sich beeilen
+- sentence: Wir müssen **uns** mit der Anmeldung **beeilen**, es gibt nur noch wenige Plätze.
+- translation: We need to hurry with the registration; there are only a few places left.
+- highlight: sich **mit** + Dat. beeilen
+
+## sich vornehmen (to resolve to do something)
+- sentence: Ich habe **mir vorgenommen**, jeden Tag zehn neue Wörter zu lernen.
+- translation: I've resolved to learn ten new words every day.
+- highlight: sich (**Dat.**) etwas vornehmen
+
+## vornehmen (to carry out, to make)
+- sentence: Wir haben einige Änderungen am Vertrag **vorgenommen**.
+- translation: We've made a few changes to the contract.
+
+# 30 Verben mit festen Präpositionen
+
+## denken an
+- sentence: Ich denke oft **an** meine Großmutter.
+- translation: I often think of my grandmother.
+- highlight: **an** + Akk.
+
+## sich erinnern an
+- sentence: Erinnerst du dich **an** unseren ersten Tag in Berlin?
+- translation: Do you remember our first day in Berlin?
+- highlight: **an** + Akk.
+
+## sich gewöhnen an
+- sentence: Ich habe mich langsam **an** das Berliner Wetter gewöhnt.
+- translation: I've slowly got used to the Berlin weather.
+- highlight: **an** + Akk.
+
+## glauben an
+- sentence: Sie glaubt fest **an** ihr Projekt.
+- translation: She firmly believes in her project.
+- highlight: **an** + Akk.
+
+## teilnehmen an
+- sentence: Ich nehme jeden Mittwoch **an** einem Malkurs teil.
+- translation: I take part in a painting class every Wednesday.
+- highlight: **an** + Dat.
+
+## warten auf
+- sentence: Wir warten schon seit zwanzig Minuten **auf** den Bus.
+- translation: We've been waiting for the bus for twenty minutes.
+- highlight: **auf** + Akk.
+
+## sich freuen auf
+- sentence: Ich freue mich schon **auf** die Weihnachtsferien.
+- translation: I'm already looking forward to the Christmas holidays.
+- highlight: **auf** + Akk. (something in the future)
+
+## sich vorbereiten auf
+- sentence: Ich bereite mich gerade **auf** die B2-Prüfung vor.
+- translation: I'm preparing for the B2 exam at the moment.
+- highlight: **auf** + Akk.
+
+## sich konzentrieren auf
+- sentence: Bei dem Lärm kann ich mich nicht **auf** den Text konzentrieren.
+- translation: With this noise, I can't concentrate on the text.
+- highlight: **auf** + Akk.
+
+## sich verlassen auf
+- sentence: **Auf** meine Kollegen kann ich mich immer verlassen.
+- translation: I can always rely on my colleagues.
+- highlight: **auf** + Akk.
+
+## achten auf
+- sentence: Bitte achten Sie **auf** Ihr Gepäck.
+- translation: Please keep an eye on your luggage.
+- highlight: **auf** + Akk.
+
+## verzichten auf
+- sentence: Wir verzichten **auf** ein Auto, weil wir in der Stadt wohnen.
+- translation: We do without a car because we live in the city.
+- highlight: **auf** + Akk.
+
+## sich freuen über
+- sentence: Ich habe mich sehr **über** dein Geschenk gefreut.
+- translation: I was really happy about your present.
+- highlight: **über** + Akk. (something that has already happened)
+
+## sprechen über
+- sentence: Wir müssen **über** deine Pläne sprechen.
+- translation: We need to talk about your plans.
+- highlight: **über** + Akk. · sprechen **mit** + Dat. (with someone)
+
+## sich ärgern über
+- sentence: Er ärgert sich jeden Tag **über** die Verspätungen der S-Bahn.
+- translation: He gets annoyed every day about the S-Bahn delays.
+- highlight: **über** + Akk.
+
+## sich interessieren für
+- sentence: Sie interessiert sich sehr **für** moderne Kunst.
+- translation: She's very interested in modern art.
+- highlight: **für** + Akk.
+
+## sich entscheiden für
+- sentence: Am Ende habe ich mich **für** die kleinere Wohnung entschieden.
+- translation: In the end, I decided on the smaller flat.
+- highlight: **für** + Akk. · sich **gegen** + Akk. entscheiden (to decide against)
+
+## sich kümmern um
+- sentence: Wer kümmert sich **um** die Katze, wenn du verreist?
+- translation: Who'll look after the cat when you go away?
+- highlight: **um** + Akk.
+
+## bitten um
+- sentence: Darf ich Sie **um** einen Gefallen bitten?
+- translation: May I ask you a favor?
+- highlight: **um** + Akk.
+
+## sich bewerben bei / um
+- sentence: Ich bewerbe mich **bei** einer Galerie **um** eine Stelle als Assistentin.
+- translation: I'm applying to a gallery for a position as an assistant.
+- highlight: **bei** + Dat. (the company) · **um** + Akk. (the position)
+
+## sich bedanken bei / für
+- sentence: Ich möchte mich **bei** Ihnen **für** Ihre Hilfe bedanken.
+- translation: I'd like to thank you for your help.
+- highlight: **bei** + Dat. (the person) · **für** + Akk. (the reason)
+
+## sich entschuldigen bei / für
+- sentence: Ich muss mich **bei** dir **für** gestern entschuldigen.
+- translation: I owe you an apology for yesterday.
+- highlight: **bei** + Dat. (the person) · **für** + Akk. (the reason)
+
+## abhängen von
+- sentence: Ob wir draußen essen, hängt **vom** Wetter ab.
+- translation: Whether we eat outside depends on the weather.
+- highlight: **von** + Dat. (vom = von dem)
+
+## träumen von
+- sentence: Sie träumt **von** einem eigenen Atelier.
+- translation: She dreams of having her own studio.
+- highlight: **von** + Dat.
+
+## halten von
+- sentence: Was hältst du **von** der neuen Ausstellung?
+- translation: What do you think of the new exhibition?
+- highlight: **von** + Dat.
+
+## sich unterhalten mit
+- sentence: Ich habe mich lange **mit** meiner Nachbarin unterhalten.
+- translation: I had a long chat with my neighbor.
+- highlight: **mit** + Dat. (with someone) · **über** + Akk. (about something)
+
+## sich beschäftigen mit
+- sentence: In meiner Arbeit beschäftige ich mich viel **mit** Träumen und Mythen.
+- translation: In my work, I deal a lot with dreams and myths.
+- highlight: **mit** + Dat.
+
+## fragen nach
+- sentence: Ein Tourist hat mich **nach** dem Weg gefragt.
+- translation: A tourist asked me for directions.
+- highlight: **nach** + Dat.
+
+## gehören zu
+- sentence: Kreuzberg gehört **zu** meinen Lieblingsbezirken.
+- translation: Kreuzberg is one of my favorite districts.
+- highlight: **zu** + Dat.
+
+## einladen zu
+- sentence: Sie hat mich **zu** ihrer Ausstellungseröffnung eingeladen.
+- translation: She invited me to her exhibition opening.
+- highlight: **zu** + Dat.

@@ -3,6 +3,8 @@ import path from 'path'
 import { WordCard } from './types'
 import { answerOf } from './answer'
 
+const DEFAULT_DECK = 'Allgemein'
+
 const BOLD = /\*\*(.+?)\*\*/g
 
 // Words wrapped in **…** in words.md are the ones hidden on the card.
@@ -29,11 +31,20 @@ export function parseWords(): WordCard[] {
   const filePath = path.join(process.cwd(), 'words.md')
   const content = fs.readFileSync(filePath, 'utf-8')
 
-  const cards: WordCard[] = []
-  const sections = content.split(/^## /m).filter(Boolean)
+  // A "# Title" line starts a new deck; every "## word" card after it belongs to that deck.
+  // Cards before the first deck heading go into DEFAULT_DECK.
+  const sections: { deck: string; text: string }[] = []
+  let deck = DEFAULT_DECK
+  for (const block of content.split(/^(?=#{1,2} )/m)) {
+    const heading = block.match(/^# (.+)/)
+    if (heading) deck = heading[1].trim()
+    else if (block.startsWith('## ')) sections.push({ deck, text: block.slice(3) })
+  }
 
-  for (const section of sections) {
-    const lines = section.trim().split('\n')
+  const cards: WordCard[] = []
+
+  for (const { deck, text } of sections) {
+    const lines = text.trim().split('\n')
     const word = lines[0].trim()
     if (!word) continue
 
@@ -57,6 +68,7 @@ export function parseWords(): WordCard[] {
     cards.push({
       id: word,
       word,
+      deck,
       germanSentence: parsed.sentence,
       englishTranslation: translation,
       gapSentence: parsed.gapSentence,
