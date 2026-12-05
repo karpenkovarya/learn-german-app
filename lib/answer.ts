@@ -4,13 +4,8 @@ export function answerOf(word: string): string {
   return word.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim()
 }
 
-// Case and punctuation don't count: dictation often answers "Verschieben." for "verschieben".
 function normalize(text: string): string {
-  return answerOf(text)
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s]/gu, '')
-    .replace(/\s+/g, ' ')
-    .trim()
+  return answerOf(text).toLowerCase()
 }
 
 /** The words that fill the blanks, in order: "eingerichtet", or "nehmen wahr" for two blanks. */
