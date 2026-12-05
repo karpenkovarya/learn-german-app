@@ -51,6 +51,13 @@ export default function FlashCard({
   const parts = gapParts(card)
   const count = gapCount(card)
 
+  // Handwriting takes more room than typed text, so each blank leaves about one and a half
+  // characters of width per letter of its answer, and never less than four.
+  function gapWidth(i: number): string {
+    const answer = card.gaps?.[i] ?? headword
+    return `${Math.max(answer.length, 4) * 1.5}ch`
+  }
+
   function field(i: number) {
     return (
       <GapInput
@@ -71,6 +78,8 @@ export default function FlashCard({
         autoCorrect="off"
         spellCheck={false}
         lang="de"
+        className="min-w-(--gap-width) caret-transparent"
+        style={{ '--gap-width': gapWidth(i) } as React.CSSProperties}
       />
     )
   }
