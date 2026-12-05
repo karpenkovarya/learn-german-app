@@ -41,6 +41,8 @@ export default function PracticePage() {
   const [correct, setCorrect] = useState(0)
   const [hintVisible, setHintVisible] = useState(false)
   const [retried, setRetried] = useState(false)
+  // Cards in this round that were answered wrong, skipped, or needed the hint.
+  const [missed, setMissed] = useState<Set<string>>(new Set())
 
   useEffect(() => {
     fetch('/api/cards')
@@ -51,6 +53,10 @@ export default function PracticePage() {
 
   const currentCard = cards[index]
 
+  const markMissed = useCallback((id: string) => {
+    setMissed((prev) => (prev.has(id) ? prev : new Set(prev).add(id)))
+  }, [])
+
   const checkAnswer = useCallback(
     (answer: string) => {
       if (phase !== 'question' || !currentCard) return
@@ -60,11 +66,12 @@ export default function PracticePage() {
       // Only the first attempt at a card counts toward the score.
       if (ok && !retried) setCorrect((n) => n + 1)
       if (!ok) {
+        markMissed(currentCard.id)
         setShake(true)
         setTimeout(() => setShake(false), 600)
       }
     },
-    [phase, currentCard, retried]
+    [phase, currentCard, retried, markMissed]
   )
 
   function next() {
@@ -89,10 +96,20 @@ export default function PracticePage() {
     setRetried(true)
   }
 
-  // Start (or restart) a session with the cards of one deck, shuffled.
-  function startDeck(name: string) {
-    setDeck(name)
-    setCards(shuffle(name === ALL_DECKS ? allCards : allCards.filter((c) => c.deck === name)))
+  function skip() {
+    markMissed(currentCard.id)
+    next()
+  }
+
+  function toggleHint() {
+    if (!hintVisible) markMissed(currentCard.id)
+    setHintVisible((v) => !v)
+  }
+
+  // Start a round with the given cards, shuffled.
+  function startRound(roundCards: WordCard[]) {
+    setCards(shuffle(roundCards))
+    setMissed(new Set())
     setIndex(0)
     setPhase('question')
     setIsCorrect(null)
@@ -100,6 +117,17 @@ export default function PracticePage() {
     setCorrect(0)
     setHintVisible(false)
     setRetried(false)
+  }
+
+  // Start (or restart) a session with the whole of one deck.
+  function startDeck(name: string) {
+    setDeck(name)
+    startRound(name === ALL_DECKS ? allCards : allCards.filter((c) => c.deck === name))
+  }
+
+  // Repeat only the cards from the last round that were missed.
+  function repeatMissed() {
+    startRound(cards.filter((c) => missed.has(c.id)))
   }
 
   function chooseDeck() {
@@ -176,6 +204,7 @@ export default function PracticePage() {
   if (phase === 'done') {
     const total = cards.length
     const pct = Math.round((correct / total) * 100)
+    const missedCount = missed.size
     return (
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center gap-6 px-4 text-center sm:px-6">
         <Progress
@@ -192,13 +221,25 @@ export default function PracticePage() {
           <h1 className="text-2xl leading-tight font-semibold tracking-tight">Fertig</h1>
           <p className="text-base text-fg-2">
             {correct} von {total} richtig
+            {missedCount > 0 && ` · ${missedCount} zum Wiederholen`}
           </p>
         </div>
-        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
-          <Button size="lg" onClick={() => startDeck(deck)} icon={<Icon icon={Renew} size={20} />}>
-            Nochmal üben
+        <div className="flex w-full flex-col gap-2">
+          {missedCount > 0 && (
+            <Button size="lg" className="w-full" onClick={repeatMissed} icon={<Icon icon={Renew} size={20} />}>
+              Nur Fehler wiederholen ({missedCount})
+            </Button>
+          )}
+          <Button
+            size="lg"
+            variant={missedCount > 0 ? 'secondary' : 'primary'}
+            className="w-full"
+            onClick={() => startDeck(deck)}
+            icon={missedCount > 0 ? undefined : <Icon icon={Renew} size={20} />}
+          >
+            Ganzes Deck wiederholen
           </Button>
-          <Button size="lg" variant="outline" onClick={chooseDeck}>
+          <Button size="lg" variant="outline" className="w-full" onClick={chooseDeck}>
             Anderes Deck
           </Button>
         </div>
@@ -248,10 +289,10 @@ export default function PracticePage() {
               Antwort prüfen
             </Button>
             <div className="flex justify-center gap-2">
-              <Button variant="ghost" size="sm" onClick={() => setHintVisible((v) => !v)}>
+              <Button variant="ghost" size="sm" onClick={toggleHint}>
                 {hintVisible ? 'Hide word' : 'Show word'}
               </Button>
-              <Button variant="ghost" size="sm" onClick={next}>
+              <Button variant="ghost" size="sm" onClick={skip}>
                 Überspringen
               </Button>
             </div>
