@@ -58,29 +58,39 @@ export default function FlashCard({
     return `${Math.max(answer.length, 4) * 1.5}ch`
   }
 
+  // iPadOS draws its own text cursor and ignores caret-color, which distracts when writing with
+  // Apple Pencil. It shows no cursor in a fully transparent field, so the real input sits invisibly
+  // on top and the span underneath draws the gap and what has been written.
   function field(i: number) {
     return (
-      <GapInput
+      <span
         key={`gap-${i}`}
-        value={answers[i] ?? ''}
-        onChange={(e) => {
-          const next = [...answers]
-          next[i] = e.target.value
-          onAnswersChange(next)
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter') onSubmit()
-        }}
-        aria-label={count > 1 ? `Lücke ${i + 1} von ${count}` : 'Fehlendes Wort'}
-        autoFocus={i === 0}
-        autoComplete="off"
-        autoCapitalize="none"
-        autoCorrect="off"
-        spellCheck={false}
-        lang="de"
-        className="min-w-(--gap-width) caret-transparent"
+        className="relative mx-0.5 inline-block min-w-(--gap-width) max-w-full rounded-sm border-0 border-b-2 border-line-strong bg-field px-1 text-left align-baseline text-fg has-focus-visible:border-accent-line has-focus-visible:outline-2 has-focus-visible:outline-offset-0"
         style={{ '--gap-width': gapWidth(i) } as React.CSSProperties}
-      />
+      >
+        <span aria-hidden className="whitespace-pre">
+          {answers[i] || '\u00a0'}
+        </span>
+        <GapInput
+          value={answers[i] ?? ''}
+          onChange={(e) => {
+            const next = [...answers]
+            next[i] = e.target.value
+            onAnswersChange(next)
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') onSubmit()
+          }}
+          aria-label={count > 1 ? `Lücke ${i + 1} von ${count}` : 'Fehlendes Wort'}
+          autoFocus={i === 0}
+          autoComplete="off"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          lang="de"
+          className="absolute inset-0 m-0 size-full min-w-0 text-left opacity-0 caret-transparent"
+        />
+      </span>
     )
   }
 
