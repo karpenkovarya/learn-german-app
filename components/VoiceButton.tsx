@@ -27,19 +27,18 @@ const ERRORS: Record<string, string> = {
 // iPad and iPhone browser uses, often never ends recognition on its own, so the app decides when you are done.
 const SILENCE_MS = 1200
 const MAX_LISTEN_MS = 10000
-// A second tap this soon after starting is the same tap arriving twice (touch and click on iPad), not a stop.
-const DOUBLE_TAP_MS = 600
 // How often a recognition that ends before any speech is restarted within one attempt.
 const MAX_RESTARTS = 3
 
-// A microphone button that listens for one German phrase. Tap again to stop and use what was heard.
+// A microphone button that listens for one German phrase. Taps while it listens are ignored: on iPad a single tap
+// can reach the button twice, and stopping on the second one ended every attempt before you spoke.
 // Renders nothing where speech recognition is missing.
 export default function VoiceButton({ onResult, onError, disabled }: VoiceButtonProps) {
   const [listening, setListening] = useState(false)
   const [voiceSupported, setVoiceSupported] = useState(false)
   // The running attempt's "stop now" function. Holding it also keeps the recognition object referenced: WebKit stops
   // delivering events if it is garbage-collected mid-session.
-  const stopRef = useRef<{ stop: (silent?: boolean) => void; startedAt: number } | null>(null)
+  const stopRef = useRef<((silent?: boolean) => void) | null>(null)
 
   useEffect(() => {
     const supported =
@@ -47,15 +46,11 @@ export default function VoiceButton({ onResult, onError, disabled }: VoiceButton
       ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)
     setVoiceSupported(supported)
     // Leaving the card ends listening without reporting anything.
-    return () => stopRef.current?.stop(true)
+    return () => stopRef.current?.(true)
   }, [])
 
   function toggleListening() {
-    if (disabled) return
-    if (stopRef.current) {
-      if (Date.now() - stopRef.current.startedAt > DOUBLE_TAP_MS) stopRef.current.stop()
-      return
-    }
+    if (disabled || stopRef.current) return
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
     if (!SR) return
@@ -122,7 +117,7 @@ export default function VoiceButton({ onResult, onError, disabled }: VoiceButton
       }
     }
 
-    stopRef.current = { stop: (silent) => finish(silent ? undefined : 'stopped', silent), startedAt: Date.now() }
+    stopRef.current = (silent) => finish(undefined, silent)
     onError(null)
     try {
       recognition.start()
@@ -141,7 +136,7 @@ export default function VoiceButton({ onResult, onError, disabled }: VoiceButton
       onClick={toggleListening}
       disabled={disabled}
       aria-pressed={listening}
-      aria-label={listening ? 'Zuhören beenden' : 'Antwort sprechen'}
+      aria-label={listening ? 'Hört zu' : 'Antwort sprechen'}
     >
       <Icon icon={Microphone} size={20} />
     </Button>
