@@ -27,6 +27,10 @@ const ERRORS: Record<string, string> = {
 // iPad and iPhone browser uses, often never ends recognition on its own, so the app decides when you are done.
 const SILENCE_MS = 1200
 const MAX_LISTEN_MS = 10000
+// A second tap this soon after starting is the same tap arriving twice (touch and click on iPad), not a stop.
+const DOUBLE_TAP_MS = 600
+// How often a recognition that ends before any speech is restarted within one attempt.
+const MAX_RESTARTS = 3
 
 // A microphone button that listens for one German phrase. Tap again to stop and use what was heard.
 // Renders nothing where speech recognition is missing.
@@ -35,7 +39,7 @@ export default function VoiceButton({ onResult, onError, disabled }: VoiceButton
   const [voiceSupported, setVoiceSupported] = useState(false)
   // The running attempt's "stop now" function. Holding it also keeps the recognition object referenced: WebKit stops
   // delivering events if it is garbage-collected mid-session.
-  const stopRef = useRef<((silent?: boolean) => void) | null>(null)
+  const stopRef = useRef<{ stop: (silent?: boolean) => void; startedAt: number } | null>(null)
 
   useEffect(() => {
     const supported =
@@ -43,13 +47,13 @@ export default function VoiceButton({ onResult, onError, disabled }: VoiceButton
       ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)
     setVoiceSupported(supported)
     // Leaving the card ends listening without reporting anything.
-    return () => stopRef.current?.(true)
+    return () => stopRef.current?.stop(true)
   }, [])
 
   function toggleListening() {
     if (disabled) return
     if (stopRef.current) {
-      stopRef.current()
+      if (Date.now() - stopRef.current.startedAt > DOUBLE_TAP_MS) stopRef.current.stop()
       return
     }
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -59,16 +63,19 @@ export default function VoiceButton({ onResult, onError, disabled }: VoiceButton
     const recognition = new SR()
     recognition.lang = 'de-DE'
     // Partial results let us see speech arrive, so a pause can end the attempt even if WebKit never does.
+    // Continuous mode stops WebKit from ending the moment it starts; the pause timer decides when you are done.
     recognition.interimResults = true
-    recognition.continuous = false
+    recognition.continuous = true
     recognition.maxAlternatives = 1
 
     let heard = ''
     let done = false
+    let restarts = 0
     let silenceTimer: ReturnType<typeof setTimeout> | undefined
-    const maxTimer = setTimeout(() => finish(), MAX_LISTEN_MS)
+    const maxTimer = setTimeout(() => finish('timeout'), MAX_LISTEN_MS)
 
-    // Ends the attempt once: hands over what was heard, or says why nothing was.
+    // Ends the attempt once: hands over what was heard, or says why nothing was. A reason without a space is a short
+    // code for how a silent attempt ended, shown in brackets so a report from a device says which path it took.
     function finish(error?: string, silent = false) {
       if (done) return
       done = true
@@ -81,7 +88,8 @@ export default function VoiceButton({ onResult, onError, disabled }: VoiceButton
       } catch {}
       if (silent) return
       if (heard) onResult(heard)
-      else onError(error ?? "Didn't catch that. Tap the microphone and try again.")
+      else if (error?.includes(' ')) onError(error)
+      else onError(`Didn't catch that. Tap the microphone and try again.${error ? ` (${error})` : ''}`)
     }
 
     recognition.onstart = () => setListening(true)
@@ -89,6 +97,8 @@ export default function VoiceButton({ onResult, onError, disabled }: VoiceButton
     recognition.onresult = (event: any) => {
       const results = Array.from(event.results as ArrayLike<any>) // eslint-disable-line @typescript-eslint/no-explicit-any
       heard = results.map((r) => r[0]?.transcript ?? '').join(' ').replace(/\s+/g, ' ').trim()
+      // WebKit can send an empty result as it starts; only real words count.
+      if (!heard) return
       if (results.at(-1)?.isFinal) return finish()
       clearTimeout(silenceTimer)
       silenceTimer = setTimeout(() => finish(), SILENCE_MS)
@@ -99,9 +109,20 @@ export default function VoiceButton({ onResult, onError, disabled }: VoiceButton
       if (event.error === 'aborted') return
       finish(ERRORS[event.error] ?? `Speech recognition failed (${event.error}). Try again or type the answer.`)
     }
-    recognition.onend = () => finish()
+    // WebKit may end right after starting, before you said anything. Start again rather than give up.
+    recognition.onend = () => {
+      if (done) return
+      if (heard) return finish()
+      if (restarts >= MAX_RESTARTS) return finish('ended')
+      restarts++
+      try {
+        recognition.start()
+      } catch {
+        finish('ended')
+      }
+    }
 
-    stopRef.current = (silent) => finish(undefined, silent)
+    stopRef.current = { stop: (silent) => finish(silent ? undefined : 'stopped', silent), startedAt: Date.now() }
     onError(null)
     try {
       recognition.start()
