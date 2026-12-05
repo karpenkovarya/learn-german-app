@@ -2,6 +2,7 @@
 
 import { WordCard } from '@/lib/types'
 import { Card } from '@/components/lime/ui/card'
+import { GapInput } from '@/components/lime/ui/gap-input'
 import { Icon, CheckmarkFilled, ErrorFilled } from '@/components/lime/icon'
 import { cn } from '@/lib/lime/utils'
 import { highlight, patternKeywords, renderPattern } from './highlight'
@@ -12,9 +13,30 @@ interface FlashCardProps {
   revealed: boolean
   isCorrect: boolean | null
   shake: boolean
+  answers: string[]
+  onAnswersChange: (answers: string[]) => void
+  onSubmit: () => void
 }
 
-export default function FlashCard({ card, revealed, isCorrect, shake }: FlashCardProps) {
+/** The text around the blanks: "a ___ b ___ c" → ["a ", " b ", " c"]. */
+export function gapParts(card: WordCard): string[] {
+  return card.gapSentence.split('___')
+}
+
+/** How many fields the card shows: one per blank, or one after the sentence if nothing is blanked. */
+export function gapCount(card: WordCard): number {
+  return Math.max(gapParts(card).length - 1, 1)
+}
+
+export default function FlashCard({
+  card,
+  revealed,
+  isCorrect,
+  shake,
+  answers,
+  onAnswersChange,
+  onSubmit,
+}: FlashCardProps) {
   const tone = !revealed ? 'bg-surface' : isCorrect ? 'bg-success-tint' : 'bg-danger-tint'
 
   const patterns = card.highlights ?? []
@@ -26,6 +48,33 @@ export default function FlashCard({ card, revealed, isCorrect, shake }: FlashCar
   const expected =
     !blank || blank.toLowerCase() === headword.toLowerCase() ? `„${headword}“` : `„${blank}“ (${headword})`
 
+  const parts = gapParts(card)
+  const count = gapCount(card)
+
+  function field(i: number) {
+    return (
+      <GapInput
+        key={`gap-${i}`}
+        value={answers[i] ?? ''}
+        onChange={(e) => {
+          const next = [...answers]
+          next[i] = e.target.value
+          onAnswersChange(next)
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') onSubmit()
+        }}
+        aria-label={count > 1 ? `Lücke ${i + 1} von ${count}` : 'Fehlendes Wort'}
+        autoFocus={i === 0}
+        autoComplete="off"
+        autoCapitalize="none"
+        autoCorrect="off"
+        spellCheck={false}
+        lang="de"
+      />
+    )
+  }
+
   return (
     <Card
       className={cn(
@@ -36,7 +85,15 @@ export default function FlashCard({ card, revealed, isCorrect, shake }: FlashCar
       aria-live="polite"
     >
       {!revealed ? (
-        <p className="text-2xl leading-snug font-medium">{highlight(card.gapSentence, keywords)}</p>
+        <p className="text-2xl leading-10 font-medium">
+          {parts.map((text, i) => (
+            <span key={i}>
+              {highlight(text, keywords)}
+              {i < parts.length - 1 && field(i)}
+            </span>
+          ))}
+          {parts.length === 1 && <> {field(0)}</>}
+        </p>
       ) : (
         <>
           <p

@@ -4,8 +4,8 @@ import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { WordCard } from '@/lib/types'
 import { isCorrectAnswer } from '@/lib/answer'
-import FlashCard from '@/components/FlashCard'
-import VoiceInput from '@/components/VoiceInput'
+import FlashCard, { gapCount } from '@/components/FlashCard'
+import VoiceButton from '@/components/VoiceButton'
 import { Button } from '@/components/lime/ui/button'
 import { Progress } from '@/components/lime/ui/progress'
 import { Skeleton } from '@/components/lime/ui/skeleton'
@@ -37,7 +37,7 @@ export default function PracticePage() {
   const [phase, setPhase] = useState<Phase>('question')
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null)
   const [shake, setShake] = useState(false)
-  const [input, setInput] = useState('')
+  const [answers, setAnswers] = useState<string[]>([])
   const [correct, setCorrect] = useState(0)
   const [hintVisible, setHintVisible] = useState(false)
   const [retried, setRetried] = useState(false)
@@ -74,6 +74,14 @@ export default function PracticePage() {
     [phase, currentCard, retried, markMissed]
   )
 
+  // Spoken answers fill the fields word by word; the last field takes whatever is left.
+  function voiceAnswer(transcript: string) {
+    const words = transcript.split(/\s+/).filter(Boolean)
+    const n = gapCount(currentCard)
+    setAnswers([...words.slice(0, n - 1), words.slice(n - 1).join(' ')])
+    checkAnswer(transcript)
+  }
+
   function next() {
     if (index + 1 >= cards.length) {
       setPhase('done')
@@ -81,7 +89,7 @@ export default function PracticePage() {
       setIndex((i) => i + 1)
       setPhase('question')
       setIsCorrect(null)
-      setInput('')
+      setAnswers([])
       setHintVisible(false)
       setRetried(false)
     }
@@ -91,7 +99,7 @@ export default function PracticePage() {
   function retry() {
     setPhase('question')
     setIsCorrect(null)
-    setInput('')
+    setAnswers([])
     setHintVisible(false)
     setRetried(true)
   }
@@ -113,7 +121,7 @@ export default function PracticePage() {
     setIndex(0)
     setPhase('question')
     setIsCorrect(null)
-    setInput('')
+    setAnswers([])
     setCorrect(0)
     setHintVisible(false)
     setRetried(false)
@@ -271,10 +279,14 @@ export default function PracticePage() {
 
       <div className="flex flex-1 flex-col gap-6 pt-4">
         <FlashCard
+          key={index}
           card={currentCard}
           revealed={phase === 'revealed'}
           isCorrect={isCorrect}
           shake={shake}
+          answers={answers}
+          onAnswersChange={setAnswers}
+          onSubmit={() => answers.join('').trim() && checkAnswer(answers.join(' '))}
         />
 
         {phase === 'question' && (
@@ -284,10 +296,17 @@ export default function PracticePage() {
                 {currentCard.word}
               </p>
             )}
-            <VoiceInput value={input} onChange={setInput} onSubmit={checkAnswer} />
-            <Button size="lg" className="w-full" onClick={() => checkAnswer(input)} disabled={!input.trim()}>
-              Antwort prüfen
-            </Button>
+            <div className="flex items-center gap-2">
+              <Button
+                size="lg"
+                className="flex-1"
+                onClick={() => checkAnswer(answers.join(' '))}
+                disabled={!answers.join('').trim()}
+              >
+                Antwort prüfen
+              </Button>
+              <VoiceButton onResult={voiceAnswer} />
+            </div>
             <div className="flex justify-center gap-2">
               <Button variant="ghost" size="sm" onClick={toggleHint}>
                 {hintVisible ? 'Hide word' : 'Show word'}

@@ -15,7 +15,7 @@ The start page lists every deck in `words.md`, in file order, with its word coun
 Each round shows the deck's cards one at a time, in random order.
 
 - The card shows a German sentence with the target word blanked out (`___`). Words from the card's grammar notes are highlighted.
-- Type the missing word and press Enter or **Antwort prüfen**. In browsers that support speech recognition (such as Chrome and Safari), the microphone button lets you say the answer in German instead.
+- Each blank in the sentence is a field you type into directly, one field per blank. Type the missing words and press Enter or **Antwort prüfen**. In browsers that support speech recognition (such as Chrome and Safari), the microphone button next to **Antwort prüfen** lets you say the answer in German instead. The spoken words fill the fields in order.
 - Two answers are accepted, and case doesn't matter:
   - the exact words that fill the blank, such as `eingerichtet`, or `nehmen wahr` when there are two blanks
   - the headword without its meaning, such as `einrichten`
@@ -110,8 +110,9 @@ npm run dev
 - `app/page.tsx`: deck picker, practice round and results screen
 - `app/words/page.tsx`: read-only list of all words
 - `app/api/cards/route.ts`: serves the parsed cards as JSON
-- `components/FlashCard.tsx`: the card, before and after answering
-- `components/VoiceInput.tsx`: answer field with speech input
+- `components/FlashCard.tsx`: the card, with the answer fields in the sentence before answering
+- `components/lime/ui/gap-input.tsx`: the inline field that fills a blank
+- `components/VoiceButton.tsx`: microphone button for spoken answers
 - `components/highlight.tsx`: highlighting of gaps and grammar keywords
 - `components/lime/`: UI components and design tokens
 - `public/manifest.json`, `public/sw.js`: PWA manifest and service worker
