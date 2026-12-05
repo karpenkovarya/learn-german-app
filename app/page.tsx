@@ -40,6 +40,7 @@ export default function PracticePage() {
   const [answers, setAnswers] = useState<string[]>([])
   const [correct, setCorrect] = useState(0)
   const [hintVisible, setHintVisible] = useState(false)
+  const [voiceError, setVoiceError] = useState<string | null>(null)
   const [retried, setRetried] = useState(false)
   // Cards in this round that were answered wrong, skipped, or needed the hint.
   const [missed, setMissed] = useState<Set<string>>(new Set())
@@ -92,6 +93,7 @@ export default function PracticePage() {
       setAnswers([])
       setHintVisible(false)
       setRetried(false)
+      setVoiceError(null)
     }
   }
 
@@ -101,6 +103,7 @@ export default function PracticePage() {
     setIsCorrect(null)
     setAnswers([])
     setHintVisible(false)
+    setVoiceError(null)
     setRetried(true)
   }
 
@@ -305,8 +308,13 @@ export default function PracticePage() {
               >
                 Antwort prüfen
               </Button>
-              <VoiceButton onResult={voiceAnswer} />
+              <VoiceButton onResult={voiceAnswer} onError={setVoiceError} />
             </div>
+            {voiceError && (
+              <p role="status" className="text-center text-sm text-fg-2">
+                {voiceError}
+              </p>
+            )}
             <div className="flex justify-center gap-2">
               <Button variant="ghost" size="sm" onClick={toggleHint}>
                 {hintVisible ? 'Hide word' : 'Show word'}
