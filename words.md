@@ -24,10 +24,6 @@
 - translation: Can we postpone our meeting to next Tuesday?
 - highlight: **auf** + Akk. (to a date) · **um** + Akk. (by an amount of time)
 
-## verschieben (to move, to shift)
-- sentence: Wir haben den Schreibtisch ans Fenster **verschoben**.
-- translation: We moved the desk over to the window.
-
 ## sich Mühe geben
 - sentence: **Gib dir** doch ein bisschen mehr **Mühe** mit deiner Handschrift!
 - translation: Make a bit more effort with your handwriting!
@@ -107,29 +103,6 @@
 - sentence: Kannst du mir helfen, das neue E-Mail-Konto **einzurichten**?
 - translation: Can you help me set up the new email account?
 
-## fehlen (to miss someone)
-- sentence: Du **fehlst** mir sehr.
-- translation: I miss you very much.
-- highlight: jemandem (**Dat.**) fehlen
-
-## fehlen (to be absent)
-- sentence: Sie hat diese Woche zweimal im Kurs **gefehlt**, weil sie krank war.
-- translation: She was absent from class twice this week because she was ill.
-
-## folgen (to follow)
-- sentence: Bitte **folgen** Sie mir, ich zeige Ihnen den Raum.
-- translation: Please follow me and I'll show you the room.
-- highlight: jemandem (**Dat.**) folgen · Perfekt mit **sein**
-
-## folgen (to follow advice)
-- sentence: Ich bin dem Rat meiner Lehrerin **gefolgt** und lese jetzt jeden Tag Zeitung.
-- translation: I followed my teacher's advice and now read the newspaper every day.
-- highlight: einem Rat (**Dat.**) folgen
-
-## folgen (to follow along, to understand)
-- sentence: Er sprach so schnell, dass ich dem Vortrag kaum **folgen** konnte.
-- translation: He spoke so fast that I could hardly follow the talk.
-- highlight: etwas (**Dat.**) folgen können
 
 # Deck 2
 
@@ -250,11 +223,6 @@
 - translation: The city urgently needs to take measures against rising rents.
 - highlight: Maßnahmen **ergreifen** · eine Maßnahme **gegen** + Akk.
 
-## die Maßnahme (training program, e.g. from the Jobcenter)
-- sentence: Das Jobcenter hat mir eine **Maßnahme** zur beruflichen Weiterbildung angeboten.
-- translation: The Jobcenter offered me a professional training program.
-- highlight: eine Maßnahme **zur** + Dat.
-
 ## die Übersicht (overview, summary)
 - sentence: Hier finden Sie eine **Übersicht** über alle Kurse im nächsten Semester.
 - translation: Here you'll find an overview of all courses next semester.
@@ -343,11 +311,6 @@
 - translation: I quit smoking two years ago.
 - highlight: **mit** + Dat. aufhören
 
-## aufhören (to leave a job)
-- sentence: Nach zwanzig Jahren hat sie bei der Bank **aufgehört**.
-- translation: After twenty years, she left her job at the bank.
-- highlight: **bei** + Dat. aufhören
-
 ## anbieten
 - sentence: Darf ich Ihnen einen Kaffee **anbieten**?
 - translation: May I offer you a coffee?
@@ -362,10 +325,6 @@
 - sentence: Ich habe viele schöne **Erinnerungen** an meine Kindheit am Meer.
 - translation: I have lots of lovely memories of my childhood by the sea.
 - highlight: Erinnerungen **an** + Akk.
-
-## die Erinnerung (reminder)
-- sentence: Zur **Erinnerung**: Der Kurs fällt morgen aus.
-- translation: Just a reminder: the class is cancelled tomorrow.
 
 ## die Herkunft
 - sentence: In Neukölln leben Menschen ganz unterschiedlicher **Herkunft** zusammen.

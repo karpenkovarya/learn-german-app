@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { WordCard } from '@/lib/types'
 import { isCorrectAnswer } from '@/lib/answer'
+import { DeckScore, getDeckScores, saveDeckScore, updateDeckMissed } from '@/lib/scores'
 import FlashCard, { gapCount } from '@/components/FlashCard'
 import VoiceButton from '@/components/VoiceButton'
 import { Button } from '@/components/lime/ui/button'
@@ -28,6 +29,79 @@ function deckList(cards: WordCard[]): { name: string; count: number }[] {
   return [...counts].map(([name, count]) => ({ name, count }))
 }
 
+// The result of the last finished full round of a deck, shown on its card in the deck list.
+function LastScore({ score }: { score?: DeckScore }) {
+  if (!score) return null
+  const pct = Math.round((score.correct / score.total) * 100)
+  return (
+    <div className="flex shrink-0 flex-col items-end gap-1 text-end">
+      <span className="text-lg leading-tight font-semibold tabular-nums">{pct}%</span>
+      <span className="text-sm text-fg-2 tabular-nums">
+        <span className="sr-only">Letztes Ergebnis: </span>
+        {score.correct}/{score.total}
+      </span>
+    </div>
+  )
+}
+
+// A deck in the deck list. With cards still to practise from its last round, it offers the whole
+// deck or only those; otherwise the whole card starts the deck.
+function DeckCard({
+  variant,
+  title,
+  count,
+  score,
+  missedCount,
+  onStart,
+  onStartMissed,
+}: {
+  variant?: 'outline'
+  title: string
+  count: number
+  score?: DeckScore
+  missedCount: number
+  onStart: () => void
+  onStartMissed: () => void
+}) {
+  const header = (
+    <div className="flex items-center justify-between gap-4">
+      <CardHeader>
+        <CardTitle>{title}</CardTitle>
+        <CardDescription>
+          {count} {count === 1 ? 'Wort' : 'Wörter'}
+        </CardDescription>
+      </CardHeader>
+      <LastScore score={score} />
+    </div>
+  )
+  if (missedCount === 0) {
+    return (
+      <Card variant={variant} interactive onClick={onStart}>
+        {header}
+      </Card>
+    )
+  }
+  return (
+    <Card variant={variant}>
+      {header}
+      <div className="flex gap-2">
+        <Button variant="secondary" size="sm" className="flex-1" onClick={onStart}>
+          Alle Wörter
+        </Button>
+        <Button
+          variant="secondary"
+          size="sm"
+          className="flex-1"
+          onClick={onStartMissed}
+          icon={<Icon icon={Renew} size={16} />}
+        >
+          Nur Fehler ({missedCount})
+        </Button>
+      </div>
+    </Card>
+  )
+}
+
 export default function PracticePage() {
   const [allCards, setAllCards] = useState<WordCard[]>([])
   const [deck, setDeck] = useState<string | null>(null)
@@ -43,8 +117,12 @@ export default function PracticePage() {
   const [retried, setRetried] = useState(false)
   // Cards in this round that were answered wrong, skipped, or needed the hint.
   const [missed, setMissed] = useState<Set<string>>(new Set())
+  // Whether this round is the whole deck (not a repeat of missed cards); only those rounds are scored.
+  const [fullRound, setFullRound] = useState(false)
+  const [scores, setScores] = useState<Record<string, DeckScore>>({})
 
   useEffect(() => {
+    setScores(getDeckScores())
     fetch('/api/cards')
       .then((r) => r.json())
       .then(setAllCards)
@@ -82,8 +160,17 @@ export default function PracticePage() {
     checkAnswer(transcript)
   }
 
-  function next() {
+  // missedNow is passed by skip, whose own update to missed has not landed yet.
+  function next(missedNow: Set<string> = missed) {
     if (index + 1 >= cards.length) {
+      if (deck !== null) {
+        const played = cards.map((c) => c.id)
+        setScores(
+          fullRound
+            ? saveDeckScore(deck, correct, cards.length, played.filter((id) => missedNow.has(id)))
+            : updateDeckMissed(deck, played, missedNow)
+        )
+      }
       setPhase('done')
     } else {
       setIndex((i) => i + 1)
@@ -106,7 +193,7 @@ export default function PracticePage() {
 
   function skip() {
     markMissed(currentCard.id)
-    next()
+    next(new Set(missed).add(currentCard.id))
   }
 
   function toggleHint() {
@@ -115,7 +202,8 @@ export default function PracticePage() {
   }
 
   // Start a round with the given cards, shuffled.
-  function startRound(roundCards: WordCard[]) {
+  function startRound(roundCards: WordCard[], full: boolean) {
+    setFullRound(full)
     setCards(shuffle(roundCards))
     setMissed(new Set())
     setIndex(0)
@@ -127,15 +215,31 @@ export default function PracticePage() {
     setRetried(false)
   }
 
+  function deckCards(name: string): WordCard[] {
+    return name === ALL_DECKS ? allCards : allCards.filter((c) => c.deck === name)
+  }
+
+  // The cards of a deck missed in its last full round and not answered right since.
+  function deckMissed(name: string): WordCard[] {
+    const ids = new Set(scores[name]?.missed)
+    return deckCards(name).filter((c) => ids.has(c.id))
+  }
+
   // Start (or restart) a session with the whole of one deck.
   function startDeck(name: string) {
     setDeck(name)
-    startRound(name === ALL_DECKS ? allCards : allCards.filter((c) => c.deck === name))
+    startRound(deckCards(name), true)
+  }
+
+  // Start a session with only the cards of a deck still to practise.
+  function startDeckMissed(name: string) {
+    setDeck(name)
+    startRound(deckMissed(name), false)
   }
 
   // Repeat only the cards from the last round that were missed.
   function repeatMissed() {
-    startRound(cards.filter((c) => missed.has(c.id)))
+    startRound(cards.filter((c) => missed.has(c.id)), false)
   }
 
   function chooseDeck() {
@@ -184,24 +288,27 @@ export default function PracticePage() {
         <ul className="flex flex-col gap-3 pt-4">
           {decks.map((d) => (
             <li key={d.name}>
-              <Card interactive onClick={() => startDeck(d.name)}>
-                <CardHeader>
-                  <CardTitle>{d.name}</CardTitle>
-                  <CardDescription>
-                    {d.count} {d.count === 1 ? 'Wort' : 'Wörter'}
-                  </CardDescription>
-                </CardHeader>
-              </Card>
+              <DeckCard
+                title={d.name}
+                count={d.count}
+                score={scores[d.name]}
+                missedCount={deckMissed(d.name).length}
+                onStart={() => startDeck(d.name)}
+                onStartMissed={() => startDeckMissed(d.name)}
+              />
             </li>
           ))}
           {decks.length > 1 && (
             <li>
-              <Card variant="outline" interactive onClick={() => startDeck(ALL_DECKS)}>
-                <CardHeader>
-                  <CardTitle>Alle Wörter</CardTitle>
-                  <CardDescription>{allCards.length} Wörter</CardDescription>
-                </CardHeader>
-              </Card>
+              <DeckCard
+                variant="outline"
+                title="Alle Wörter"
+                count={allCards.length}
+                score={scores[ALL_DECKS]}
+                missedCount={deckMissed(ALL_DECKS).length}
+                onStart={() => startDeck(ALL_DECKS)}
+                onStartMissed={() => startDeckMissed(ALL_DECKS)}
+              />
             </li>
           )}
         </ul>
@@ -323,7 +430,7 @@ export default function PracticePage() {
             <Button
               size="lg"
               className="w-full"
-              onClick={next}
+              onClick={() => next()}
               icon={isLast ? undefined : <Icon icon={ArrowRight} size={20} />}
             >
               {isLast ? 'Ergebnis ansehen' : 'Weiter'}
