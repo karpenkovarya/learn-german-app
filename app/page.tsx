@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { WordCard } from '@/lib/types'
 import { isCorrectAnswer } from '@/lib/answer'
+import { DeckScore, getDeckScores, saveDeckScore } from '@/lib/scores'
 import FlashCard, { gapCount } from '@/components/FlashCard'
 import VoiceButton from '@/components/VoiceButton'
 import { Button } from '@/components/lime/ui/button'
@@ -28,6 +29,21 @@ function deckList(cards: WordCard[]): { name: string; count: number }[] {
   return [...counts].map(([name, count]) => ({ name, count }))
 }
 
+// The result of the last finished full round of a deck, shown on its card in the deck list.
+function LastScore({ score }: { score?: DeckScore }) {
+  if (!score) return null
+  const pct = Math.round((score.correct / score.total) * 100)
+  return (
+    <div className="flex shrink-0 flex-col items-end gap-1 text-end">
+      <span className="text-lg leading-tight font-semibold tabular-nums">{pct}%</span>
+      <span className="text-sm text-fg-2 tabular-nums">
+        <span className="sr-only">Letztes Ergebnis: </span>
+        {score.correct}/{score.total}
+      </span>
+    </div>
+  )
+}
+
 export default function PracticePage() {
   const [allCards, setAllCards] = useState<WordCard[]>([])
   const [deck, setDeck] = useState<string | null>(null)
@@ -43,8 +59,12 @@ export default function PracticePage() {
   const [retried, setRetried] = useState(false)
   // Cards in this round that were answered wrong, skipped, or needed the hint.
   const [missed, setMissed] = useState<Set<string>>(new Set())
+  // Whether this round is the whole deck (not a repeat of missed cards); only those rounds are scored.
+  const [fullRound, setFullRound] = useState(false)
+  const [scores, setScores] = useState<Record<string, DeckScore>>({})
 
   useEffect(() => {
+    setScores(getDeckScores())
     fetch('/api/cards')
       .then((r) => r.json())
       .then(setAllCards)
@@ -84,6 +104,7 @@ export default function PracticePage() {
 
   function next() {
     if (index + 1 >= cards.length) {
+      if (fullRound && deck !== null) setScores(saveDeckScore(deck, correct, cards.length))
       setPhase('done')
     } else {
       setIndex((i) => i + 1)
@@ -115,7 +136,8 @@ export default function PracticePage() {
   }
 
   // Start a round with the given cards, shuffled.
-  function startRound(roundCards: WordCard[]) {
+  function startRound(roundCards: WordCard[], full: boolean) {
+    setFullRound(full)
     setCards(shuffle(roundCards))
     setMissed(new Set())
     setIndex(0)
@@ -130,12 +152,12 @@ export default function PracticePage() {
   // Start (or restart) a session with the whole of one deck.
   function startDeck(name: string) {
     setDeck(name)
-    startRound(name === ALL_DECKS ? allCards : allCards.filter((c) => c.deck === name))
+    startRound(name === ALL_DECKS ? allCards : allCards.filter((c) => c.deck === name), true)
   }
 
   // Repeat only the cards from the last round that were missed.
   function repeatMissed() {
-    startRound(cards.filter((c) => missed.has(c.id)))
+    startRound(cards.filter((c) => missed.has(c.id)), false)
   }
 
   function chooseDeck() {
@@ -184,23 +206,30 @@ export default function PracticePage() {
         <ul className="flex flex-col gap-3 pt-4">
           {decks.map((d) => (
             <li key={d.name}>
-              <Card interactive onClick={() => startDeck(d.name)}>
+              <Card interactive onClick={() => startDeck(d.name)} className="flex-row items-center justify-between">
                 <CardHeader>
                   <CardTitle>{d.name}</CardTitle>
                   <CardDescription>
                     {d.count} {d.count === 1 ? 'Wort' : 'Wörter'}
                   </CardDescription>
                 </CardHeader>
+                <LastScore score={scores[d.name]} />
               </Card>
             </li>
           ))}
           {decks.length > 1 && (
             <li>
-              <Card variant="outline" interactive onClick={() => startDeck(ALL_DECKS)}>
+              <Card
+                variant="outline"
+                interactive
+                onClick={() => startDeck(ALL_DECKS)}
+                className="flex-row items-center justify-between"
+              >
                 <CardHeader>
                   <CardTitle>Alle Wörter</CardTitle>
                   <CardDescription>{allCards.length} Wörter</CardDescription>
                 </CardHeader>
+                <LastScore score={scores[ALL_DECKS]} />
               </Card>
             </li>
           )}
