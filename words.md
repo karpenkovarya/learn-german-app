@@ -694,3 +694,229 @@
 - sentence: Sie hat mich **zu** ihrer Ausstellungseröffnung eingeladen.
 - translation: She invited me to her exhibition opening.
 - highlight: **zu** + Dat.
+
+# Deck 6
+
+## das Opfer (victim)
+- sentence: Die **Opfer** des Unfalls wurden sofort ins Krankenhaus gebracht.
+- translation: The victims of the accident were taken to hospital immediately.
+- highlight: always neuter: **das** Opfer (also for women and men)
+
+## zum Opfer fallen (to fall victim to)
+- sentence: Das alte Kino ist dem Bauboom zum **Opfer** gefallen.
+- translation: The old cinema fell victim to the construction boom.
+- highlight: einer Sache (**Dat.**) **zum** Opfer fallen
+
+## das Opfer (sacrifice)
+- sentence: Für ihre Kunst hat sie viele **Opfer** gebracht.
+- translation: She made many sacrifices for her art.
+- highlight: Opfer **bringen**
+
+## der Bösewicht, die Bösewichte
+- sentence: In vielen Märchen ist die Stiefmutter der **Bösewicht**.
+- translation: In many fairy tales, the stepmother is the villain.
+
+## verwirrt
+- sentence: Nach der langen Erklärung war ich noch **verwirrter** als vorher.
+- translation: After the long explanation, I was even more confused than before.
+
+## tatsächlich (actually, really)
+- sentence: Ich dachte, der Kurs fällt aus, aber er hat **tatsächlich** stattgefunden.
+- translation: I thought the class was cancelled, but it actually took place.
+
+## tatsächlich (actual, adjective)
+- sentence: Die **tatsächlichen** Kosten waren viel höher als geplant.
+- translation: The actual costs were much higher than planned.
+
+## erledigen (to get done, to take care of)
+- sentence: Ich muss heute noch ein paar Einkäufe **erledigen**.
+- translation: I still have to do some shopping today.
+
+## erledigt sein (to be exhausted)
+- sentence: Nach der langen Woche bin ich total **erledigt**.
+- translation: After the long week, I'm completely exhausted.
+
+## der Eindruck, die Eindrücke
+- sentence: Beim Vorstellungsgespräch möchte ich einen guten **Eindruck** machen.
+- translation: I want to make a good impression at the job interview.
+- highlight: einen Eindruck **machen** (**auf** + Akk.) · den Eindruck haben, dass …
+
+## leiden (to suffer)
+- sentence: Viele Menschen **leiden** im Winter unter dem fehlenden Licht.
+- translation: Many people suffer from the lack of light in winter.
+- highlight: **unter** + Dat. (circumstances) · **an** + Dat. (illness)
+
+## nicht leiden können (to not be able to stand)
+- sentence: Ich kann diesen Typen einfach nicht **leiden**.
+- translation: I just can't stand that guy.
+
+## erfordern
+- sentence: Die Stelle **erfordert** sehr gute Deutschkenntnisse.
+- translation: The position requires very good German.
+
+## das Verlangen (desire, longing)
+- sentence: Nach dem langen Winter habe ich ein starkes **Verlangen** nach Sonne.
+- translation: After the long winter, I have a strong longing for sun.
+- highlight: das Verlangen **nach** + Dat.
+
+## auf Verlangen (on request)
+- sentence: Der Ausweis ist auf **Verlangen** vorzuzeigen.
+- translation: ID must be shown on request.
+
+## das Gerücht, die Gerüchte
+- sentence: Im Büro verbreitet sich das **Gerücht**, dass die Firma verkauft wird.
+- translation: There's a rumor going round the office that the company is being sold.
+- highlight: ein Gerücht **verbreiten** · Gerüchten **zufolge** (+ Dat., after the noun)
+
+## überwinden (to overcome)
+- sentence: Ich musste meine Angst **überwinden**, um vor Publikum zu sprechen.
+- translation: I had to overcome my fear to speak in front of an audience.
+
+## sich überwinden (to bring yourself to do something)
+- sentence: Ich konnte **mich** endlich **überwinden**, die Steuererklärung zu machen.
+- translation: I finally brought myself to do my tax return.
+
+## sich angewöhnen (to pick up a habit)
+- sentence: Ich habe **mir angewöhnt**, jeden Morgen eine halbe Stunde zu lesen.
+- translation: I've got into the habit of reading for half an hour every morning.
+- highlight: sich (**Dat.**) etwas angewöhnen
+
+## sich abgewöhnen (to break a habit)
+- sentence: Ich will **mir** das Nägelkauen **abgewöhnen**.
+- translation: I want to stop biting my nails.
+- highlight: sich (**Dat.**) etwas abgewöhnen
+
+# Konnektoren und Verbposition
+
+
+## weil
+- sentence: Ich bleibe zu Hause, **weil** ich krank **bin**.
+- translation: I'm staying home because I'm ill.
+- highlight: Nebensatz → verb at the end
+
+## da
+- sentence: **Da** es **regnet**, **nehmen** wir die U-Bahn.
+- translation: Since it's raining, we'll take the U-Bahn.
+- highlight: Nebensatz → verb at the end · Nebensatz first → main clause starts with the verb
+
+## dass
+- sentence: Ich hoffe, **dass** du bald **kommst**.
+- translation: I hope that you'll come soon.
+- highlight: Nebensatz → verb at the end
+
+## ob
+- sentence: Ich weiß nicht, **ob** der Kurs morgen **stattfindet**.
+- translation: I don't know whether the class is on tomorrow.
+- highlight: Nebensatz → verb at the end · separable verbs join back together (stattfinden)
+
+## wenn
+- sentence: **Wenn** ich Zeit **habe**, **male** ich.
+- translation: When I have time, I paint.
+- highlight: Nebensatz → verb at the end · Nebensatz first → main clause starts with the verb
+
+## als
+- sentence: **Als** ich nach Berlin **kam**, **sprach** ich kein Deutsch.
+- translation: When I came to Berlin, I didn't speak German.
+- highlight: Nebensatz → verb at the end · Nebensatz first → main clause starts with the verb
+
+## obwohl
+- sentence: **Obwohl** es kalt **ist**, **gehe** ich spazieren.
+- translation: Although it's cold, I'm going for a walk.
+- highlight: Nebensatz → verb at the end · Nebensatz first → main clause starts with the verb
+
+## damit
+- sentence: Ich spreche langsam, **damit** alle mich **verstehen**.
+- translation: I speak slowly so that everyone understands me.
+- highlight: Nebensatz → verb at the end
+
+## sodass
+- sentence: Es regnete stark, **sodass** das Konzert **ausfiel**.
+- translation: It rained heavily, so the concert was cancelled.
+- highlight: Nebensatz → verb at the end · separable verbs join back together (ausfallen)
+
+## bevor
+- sentence: **Bevor** ich **unterschreibe**, **lese** ich den Vertrag genau.
+- translation: Before I sign, I read the contract carefully.
+- highlight: Nebensatz → verb at the end · Nebensatz first → main clause starts with the verb
+
+## nachdem
+- sentence: **Nachdem** ich den Antrag eingereicht **hatte**, **musste** ich warten.
+- translation: After I had submitted the application, I had to wait.
+- highlight: Nebensatz → the conjugated verb (hatte) goes last, after the participle
+
+## während
+- sentence: **Während** ich **koche**, **höre** ich Podcasts.
+- translation: While I cook, I listen to podcasts.
+- highlight: Nebensatz → verb at the end · Nebensatz first → main clause starts with the verb
+
+## seitdem
+- sentence: **Seitdem** ich in Berlin **wohne**, **fahre** ich Fahrrad.
+- translation: Since I've lived in Berlin, I've been cycling.
+- highlight: Nebensatz → verb at the end · Nebensatz first → main clause starts with the verb
+
+## bis
+- sentence: Warte hier, **bis** ich **zurückkomme**.
+- translation: Wait here until I come back.
+- highlight: Nebensatz → verb at the end · separable verbs join back together (zurückkommen)
+
+## sobald
+- sentence: Ich rufe dich an, **sobald** ich zu Hause **bin**.
+- translation: I'll call you as soon as I'm home.
+- highlight: Nebensatz → verb at the end
+
+## falls
+- sentence: **Falls** du Hilfe **brauchst**, **sag** Bescheid.
+- translation: In case you need help, let me know.
+- highlight: Nebensatz → verb at the end · Nebensatz first → main clause starts with the verb
+
+## indem
+- sentence: Man lernt Wörter am besten, **indem** man sie im Kontext **lernt**.
+- translation: You learn words best by learning them in context.
+- highlight: Nebensatz → verb at the end
+
+## wo / wann / wie / warum (indirekte Fragen)
+- sentence: Kannst du mir sagen, **wo** die Post **ist**?
+- translation: Can you tell me where the post office is?
+- highlight: Nebensatz → verb at the end
+
+
+## deshalb / deswegen / daher
+- sentence: Ich bin krank, **deshalb bleibe** ich zu Hause.
+- translation: I'm ill, so I'm staying home.
+- highlight: connector = position 1 → verb = position 2
+
+## trotzdem
+- sentence: Es ist kalt, **trotzdem gehe** ich spazieren.
+- translation: It's cold, but I'm still going for a walk.
+- highlight: connector = position 1 → verb = position 2
+
+## sonst
+- sentence: Beeil dich, **sonst verpassen** wir den Zug.
+- translation: Hurry up, otherwise we'll miss the train.
+- highlight: connector = position 1 → verb = position 2
+
+## außerdem
+- sentence: Die Wohnung ist hell, **außerdem ist** sie günstig.
+- translation: The flat is bright, and it's also cheap.
+- highlight: connector = position 1 → verb = position 2
+
+## dann / danach
+- sentence: Ich gehe einkaufen, **danach koche** ich.
+- translation: I'll go shopping, then I'll cook.
+- highlight: connector = position 1 → verb = position 2
+
+
+## denn
+- sentence: Ich bleibe zu Hause, **denn** ich **bin** krank.
+- translation: I'm staying home because I'm ill.
+- highlight: connector = position 0 → normal order: subject, then verb
+
+## aber
+- sentence: Die Wohnung ist schön, **aber** sie **ist** sehr teuer.
+- translation: The flat is nice, but it's very expensive.
+- highlight: connector = position 0 → normal order: subject, then verb
+
+## sondern
+- sentence: Ich trinke keinen Kaffee, **sondern** Tee.
+- translation: I don't drink coffee, but tea.
+- highlight: connector = position 0 · only after a negative (nicht, kein)
