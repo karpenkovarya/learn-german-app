@@ -920,3 +920,230 @@
 - sentence: Ich trinke keinen Kaffee, **sondern** Tee.
 - translation: I don't drink coffee, but tea.
 - highlight: connector = position 0 · only after a negative (nicht, kein)
+
+# Deck 7
+
+## loben
+- sentence: Die Lehrerin hat mich für meine Aussprache **gelobt**.
+- translation: The teacher praised me for my pronunciation.
+- highlight: jemanden **für** + Akk. loben
+
+## seltsam
+- sentence: Es ist **seltsam**, wie schnell die Zeit vergeht.
+- translation: It's strange how quickly time flies.
+
+## sich beziehen auf (to refer to)
+- sentence: Ich **beziehe mich** auf Ihre E-Mail vom 3. Dezember.
+- translation: I am writing with reference to your email of 3 December.
+- highlight: sich **auf** + Akk. beziehen
+
+## beziehen (to receive money or benefits)
+- sentence: Sie **bezieht** seit drei Monaten Arbeitslosengeld.
+- translation: She has been receiving unemployment benefit for three months.
+
+## beziehen (to move into)
+- sentence: Wir **beziehen** im Januar eine neue Wohnung.
+- translation: We're moving into a new flat in January.
+
+## beziehen (to put fresh sheets on)
+- sentence: Ich muss noch das Bett **beziehen**.
+- translation: I still need to change the bed.
+
+## die Unannehmlichkeiten
+- sentence: Wir bitten, die **Unannehmlichkeiten** zu entschuldigen.
+- translation: We apologize for the inconvenience.
+
+## sich bewusst sein (to be aware)
+- sentence: Ich **bin mir bewusst**, dass das ein Risiko ist.
+- translation: I'm aware that it's a risk.
+- highlight: sich (**Dat.**) einer Sache (**Gen.**) bewusst sein
+
+## bewusst (deliberately)
+- sentence: Ich habe das **bewusst** so gemacht.
+- translation: I did it that way on purpose.
+
+## entwerfen (to design)
+- sentence: Sie **entwirft** Kostüme für das Theater.
+- translation: She designs costumes for the theatre.
+
+## entwerfen (to draft)
+- sentence: Kannst du mir helfen, eine E-Mail an die Galerie zu **entwerfen**?
+- translation: Can you help me draft an email to the gallery?
+
+## erstellen
+- sentence: Ich habe eine Präsentation für das Meeting **erstellt**.
+- translation: I've prepared a presentation for the meeting.
+
+## veröffentlichen
+- sentence: Sie hat letztes Jahr ihren ersten Roman **veröffentlicht**.
+- translation: She published her first novel last year.
+
+## fristgerecht
+- sentence: Bitte reichen Sie die Unterlagen **fristgerecht** ein.
+- translation: Please submit the documents by the deadline.
+
+## einhalten
+- sentence: Wir müssen die Frist unbedingt **einhalten**.
+- translation: We absolutely have to meet the deadline.
+
+# Deck 8
+
+## erraten
+- sentence: Du **errätst** nie, wen ich gestern getroffen habe!
+- translation: You'll never guess who I met yesterday!
+
+## sich benehmen
+- sentence: Er hat **sich** auf der Feier unmöglich **benommen**.
+- translation: He behaved terribly at the party.
+
+## sich verhalten
+- sentence: Wie soll ich **mich** in dieser Situation **verhalten**?
+- translation: How should I behave in this situation?
+
+## die Gewohnheit, die Gewohnheiten
+- sentence: Ich trinke abends aus reiner **Gewohnheit** noch einen Tee.
+- translation: I have a cup of tea in the evening purely out of habit.
+- highlight: **aus** Gewohnheit · **zur** Gewohnheit werden
+
+## der Nachteil, die Nachteile
+- sentence: Die Wohnung ist schön, hat aber einen großen **Nachteil**: Sie ist sehr laut.
+- translation: The flat is nice, but it has one big drawback: it's very noisy.
+- highlight: **im** Nachteil sein · **von** Nachteil sein
+
+## sich ernähren (to eat, as a diet)
+- sentence: Ich versuche, **mich** ausgewogen zu **ernähren**.
+- translation: I try to eat a balanced diet.
+
+## ernähren (to support a family)
+- sentence: Mit seinem Gehalt muss er eine ganze Familie **ernähren**.
+- translation: He has to support a whole family on his salary.
+
+## sich ernähren von (to make a living from)
+- sentence: Viele Künstler können **sich** von ihrer Kunst allein nicht **ernähren**.
+- translation: Many artists can't make a living from their art alone.
+- highlight: sich **von** + Dat. ernähren
+
+## herstellen (to produce, to make)
+- sentence: Ich **stelle** meine Farben selbst aus Pigmenten und Öl **her**.
+- translation: I make my own paints from pigments and oil.
+- highlight: etwas **aus** + Dat. herstellen
+
+## herstellen (to establish contact)
+- sentence: Über eine Freundin konnte ich den Kontakt zur Kuratorin **herstellen**.
+- translation: Through a friend, I was able to get in touch with the curator.
+
+## nachbessern
+- sentence: Der Entwurf ist gut, aber an ein paar Stellen müssen wir noch **nachbessern**.
+- translation: The draft is good, but we still need to rework it in a few places.
+- highlight: **an** + Dat. nachbessern
+
+## gegenseitig
+- sentence: Im Kurs helfen wir uns **gegenseitig** bei den Hausaufgaben.
+- translation: In class, we help each other with our homework.
+
+## auf Gegenseitigkeit beruhen
+- sentence: Die Sympathie beruht auf **Gegenseitigkeit**.
+- translation: The liking is mutual.
+
+## sich einstellen auf (to prepare for, to adjust to)
+- sentence: Wir müssen **uns** auf längere Wartezeiten **einstellen**.
+- translation: We have to be prepared for longer waits.
+- highlight: sich **auf** + Akk. einstellen
+
+## einstellen (to hire)
+- sentence: Die Firma **stellt** neue Mitarbeiter **ein**.
+- translation: The company is hiring new staff.
+
+## einstellen (to set, to adjust)
+- sentence: Ich habe den Wecker auf 7 Uhr **eingestellt**.
+- translation: I set the alarm for 7.
+- highlight: **auf** + Akk. einstellen
+
+## einstellen (to stop, to discontinue)
+- sentence: Der Betrieb wurde **eingestellt**.
+- translation: Operations were stopped.
+
+## die Einstellung (attitude)
+- sentence: Mit einer positiven **Einstellung** geht vieles leichter.
+- translation: With a positive attitude, a lot of things are easier.
+- highlight: die Einstellung **zu** + Dat.
+
+## die Einstellungen (settings)
+- sentence: Das findest du in den **Einstellungen** deines Handys.
+- translation: You'll find that in your phone's settings.
+
+## die Haltung (stance, attitude)
+- sentence: In dieser Frage zeigt sie eine klare **Haltung**.
+- translation: She takes a clear stand on this issue.
+
+## laufend (ongoing, current)
+- sentence: Die **laufenden** Kosten für die Wohnung sind ziemlich hoch.
+- translation: The running costs for the flat are pretty high.
+
+## laufend (constantly)
+- sentence: Das Telefon klingelt **laufend**, ich kann mich nicht konzentrieren.
+- translation: The phone keeps ringing; I can't concentrate.
+
+## auf dem Laufenden halten (to keep someone posted)
+- sentence: Ich halte dich auf dem **Laufenden**.
+- translation: I'll keep you posted.
+
+## erforderlich
+- sentence: Für die Anmeldung ist ein gültiger Ausweis **erforderlich**.
+- translation: A valid ID is required for registration.
+
+## mitteilen (to inform)
+- sentence: Bitte **teilen** Sie uns Ihre neue Adresse **mit**.
+- translation: Please let us know your new address.
+- highlight: jemandem (**Dat.**) etwas mitteilen
+
+## sich mitteilen (to express yourself)
+- sentence: Manche Menschen **teilen sich** lieber durch Bilder **mit** als durch Worte.
+- translation: Some people express themselves through images rather than words.
+
+## fortsetzen
+- sentence: Nach der Pause **setzen** wir den Unterricht **fort**.
+- translation: After the break, we'll continue the lesson.
+
+## erwerben (to gain knowledge or skills)
+- sentence: Im Kurs **erwerben** Sie Grundkenntnisse in Buchhaltung.
+- translation: In the course, you'll gain basic knowledge of bookkeeping.
+
+## erwerben (to acquire, to purchase)
+- sentence: Das Museum hat ein Gemälde von Paula Modersohn-Becker **erworben**.
+- translation: The museum has acquired a painting by Paula Modersohn-Becker.
+
+## erwerbstätig
+- sentence: Sind Sie zurzeit **erwerbstätig**?
+- translation: Are you currently in paid work?
+
+## bisherig
+- sentence: Bitte beschreiben Sie kurz Ihre **bisherigen** Tätigkeiten.
+- translation: Please briefly describe your previous work.
+
+## die Herausforderung, die Herausforderungen
+- sentence: Ich nehme die **Herausforderung** gerne an.
+- translation: I'm happy to take on the challenge.
+- highlight: eine Herausforderung **annehmen** · **vor** einer Herausforderung stehen
+
+## faul (lazy)
+- sentence: Er ist zu **faul**, sein Zimmer aufzuräumen.
+- translation: He's too lazy to tidy his room.
+
+## faul (rotten)
+- sentence: Die Äpfel in der Schale sind leider schon **faul**.
+- translation: Unfortunately, the apples in the bowl are already rotten.
+
+## umkehren (to turn back)
+- sentence: Wegen des Schneesturms mussten wir **umkehren**.
+- translation: Because of the snowstorm, we had to turn back.
+- highlight: Perfekt mit **sein**: wir sind umgekehrt
+
+## umkehren (to reverse)
+- sentence: Wenn man die Reihenfolge **umkehrt**, ändert sich die Bedeutung.
+- translation: If you reverse the order, the meaning changes.
+- highlight: Perfekt mit **haben**: wir haben die Reihenfolge umgekehrt
+
+## umgekehrt (the other way round, vice versa)
+- sentence: Es ist genau **umgekehrt**.
+- translation: It's exactly the other way round.
