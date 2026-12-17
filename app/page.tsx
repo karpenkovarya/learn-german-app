@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { WordCard } from '@/lib/types'
 import { isCorrectAnswer } from '@/lib/answer'
-import { DeckScore, getDeckScores, saveDeckScore, updateDeckMissed } from '@/lib/scores'
+import { DeckScore, daysSincePractice, getDeckScores, saveDeckScore, updateDeckMissed } from '@/lib/scores'
 import FlashCard, { gapCount } from '@/components/FlashCard'
 import VoiceButton from '@/components/VoiceButton'
 import { Button } from '@/components/lime/ui/button'
@@ -44,6 +44,23 @@ function LastScore({ score }: { score?: DeckScore }) {
   )
 }
 
+// How long ago a deck was last practised: green up to 7 days, orange up to 15, red after that.
+function LastPracticed({ score }: { score?: DeckScore }) {
+  const days = daysSincePractice(score)
+  if (days === undefined) return null
+  const color = days <= 7 ? 'text-success-text' : days <= 15 ? 'text-warn-text' : 'text-danger-text'
+  const label = days === 0 ? 'heute' : days === 1 ? 'vor 1 Tag' : `vor ${days} Tagen`
+  return (
+    <>
+      {' · '}
+      <span className={`font-medium tabular-nums ${color}`}>
+        <span className="sr-only">Zuletzt geübt: </span>
+        {label}
+      </span>
+    </>
+  )
+}
+
 // A deck in the deck list. With cards still to practise from its last round, it offers the whole
 // deck or only those; otherwise the whole card starts the deck.
 function DeckCard({
@@ -69,6 +86,7 @@ function DeckCard({
         <CardTitle>{title}</CardTitle>
         <CardDescription>
           {count} {count === 1 ? 'Wort' : 'Wörter'}
+          <LastPracticed score={score} />
         </CardDescription>
       </CardHeader>
       <LastScore score={score} />
