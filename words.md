@@ -921,7 +921,7 @@
 - translation: I don't drink coffee, but tea.
 - highlight: connector = position 0 · only after a negative (nicht, kein)
 
-# Deck 7
+# B2 deck 1
 
 ## loben
 - sentence: Die Lehrerin hat mich für meine Aussprache **gelobt**.
@@ -986,7 +986,7 @@
 - sentence: Wir müssen die Frist unbedingt **einhalten**.
 - translation: We absolutely have to meet the deadline.
 
-# Deck 8
+# B2 deck 2
 
 ## erraten
 - sentence: Du **errätst** nie, wen ich gestern getroffen habe!
@@ -1147,3 +1147,118 @@
 ## umgekehrt (the other way round, vice versa)
 - sentence: Es ist genau **umgekehrt**.
 - translation: It's exactly the other way round.
+
+# B2 deck 3
+
+## einfallen (to occur to, to think of)
+- sentence: Mir ist gerade eine gute Idee **eingefallen**.
+- translation: I've just had a good idea.
+- highlight: jemandem (**Dat.**) einfallen · Perfekt mit **sein**
+
+## sich etwas einfallen lassen (to come up with something)
+- sentence: Für die Eröffnung müssen wir uns etwas Besonderes **einfallen** lassen.
+- translation: We need to come up with something special for the opening.
+- highlight: sich (**Dat.**) etwas einfallen lassen
+
+## Was fällt dir ein! (How dare you!)
+- sentence: Was **fällt** dir **ein**, so mit mir zu sprechen?
+- translation: How dare you talk to me like that?
+
+## das Gleichgewicht (physical balance)
+- sentence: Auf dem Eis habe ich plötzlich das **Gleichgewicht** verloren.
+- translation: I suddenly lost my balance on the ice.
+- highlight: das Gleichgewicht **halten** / **verlieren**
+
+## das Gleichgewicht (balance between things)
+- sentence: Es ist nicht leicht, ein **Gleichgewicht** zwischen Arbeit und Familie zu finden.
+- translation: It's not easy to find a balance between work and family.
+- highlight: ein Gleichgewicht **zwischen** + Dat.
+
+## umfassen (to comprise, to include)
+- sentence: Der Kurs **umfasst** 300 Unterrichtsstunden.
+- translation: The course comprises 300 lessons.
+
+## umfassen (to clasp)
+- sentence: Sie **umfasste** seine Hand mit beiden Händen.
+- translation: She clasped his hand in both of hers.
+
+## voll ausgestattet
+- sentence: Die Wohnung hat eine voll **ausgestattete** Küche mit Geschirrspüler.
+- translation: The flat has a fully equipped kitchen with a dishwasher.
+- highlight: **mit** + Dat. ausgestattet sein
+
+## zur Verfügung stehen (to be available)
+- sentence: Für Rückfragen stehe ich Ihnen gerne zur **Verfügung**.
+- translation: I'm happy to answer any further questions.
+- highlight: jemandem (**Dat.**) zur Verfügung stehen
+
+## zur Verfügung stellen (to provide)
+- sentence: Die Firma stellt allen Mitarbeitern einen Laptop zur **Verfügung**.
+- translation: The company provides all employees with a laptop.
+- highlight: jemandem (**Dat.**) etwas zur Verfügung stellen
+
+## das Bedürfnis (need)
+- sentence: Gute Lehrer gehen auf die **Bedürfnisse** ihrer Schüler ein.
+- translation: Good teachers respond to their students' needs.
+- highlight: **auf** die Bedürfnisse eingehen
+
+## das Bedürfnis haben (to feel the need)
+- sentence: Nach der langen Woche hatte ich das **Bedürfnis**, allein zu sein.
+- translation: After the long week, I felt the need to be alone.
+
+## der Umgang
+- sentence: Sie hat viel Erfahrung im **Umgang** mit schwierigen Kunden.
+- translation: She has a lot of experience dealing with difficult customers.
+- highlight: der Umgang **mit** + Dat.
+
+## geeignet sein
+- sentence: Ich glaube, sie ist für diese Stelle bestens **geeignet**.
+- translation: I think she's ideally suited for this job.
+- highlight: **für** + Akk. geeignet sein · **als** + Nom. geeignet sein
+
+## die Nachfrage (demand)
+- sentence: Die **Nachfrage** nach bezahlbaren Wohnungen in Berlin ist enorm.
+- translation: Demand for affordable flats in Berlin is huge.
+- highlight: die Nachfrage **nach** + Dat.
+
+## auf Nachfrage (when asked, on request)
+- sentence: Auf **Nachfrage** hat mir die Galerie die Preisliste geschickt.
+- translation: When I asked, the gallery sent me the price list.
+
+## gefragt sein (to be in demand)
+- sentence: Gute Handwerker sind in Berlin sehr **gefragt**.
+- translation: Good tradespeople are in high demand in Berlin.
+
+## gefragt sein (to be called for)
+- sentence: Bei diesem Projekt ist Kreativität **gefragt**.
+- translation: This project calls for creativity.
+
+## die Voraussetzung, die Voraussetzungen
+- sentence: Gute Deutschkenntnisse sind **Voraussetzung** für diese Stelle.
+- translation: Good German is a requirement for this job.
+- highlight: Voraussetzung **für** + Akk. · **unter** der Voraussetzung, dass …
+
+## die Anforderung, die Anforderungen
+- sentence: Die Stelle stellt hohe **Anforderungen** an die Bewerber.
+- translation: The job makes high demands on applicants.
+- highlight: Anforderungen **an** + Akk. stellen
+
+## anfordern
+- sentence: Das Jobcenter hat weitere Unterlagen von mir **angefordert**.
+- translation: The Jobcenter has requested more documents from me.
+- highlight: etwas **von** + Dat. anfordern
+
+## unterfordert
+- sentence: In meinem alten Job war ich total **unterfordert**.
+- translation: I was completely under-challenged in my old job.
+
+## überfordert
+- sentence: Mit drei Jobs gleichzeitig bin ich völlig **überfordert**.
+- translation: With three jobs at once, I'm completely overwhelmed.
+
+## hinweisen auf
+- sentence: Ich möchte Sie darauf **hinweisen**, dass die Frist am Freitag abläuft.
+- translation: I'd like to point out that the deadline expires on Friday.
+- highlight: **auf** + Akk. hinweisen · darauf hinweisen, dass …
+
+
