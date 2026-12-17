@@ -1072,6 +1072,8 @@
 - sentence: Das findest du in den **Einstellungen** deines Handys.
 - translation: You'll find that in your phone's settings.
 
+# B2 deck 3
+
 ## die Haltung (stance, attitude)
 - sentence: In dieser Frage zeigt sie eine klare **Haltung**.
 - translation: She takes a clear stand on this issue.
@@ -1148,7 +1150,7 @@
 - sentence: Es ist genau **umgekehrt**.
 - translation: It's exactly the other way round.
 
-# B2 deck 3
+# B2 deck 4
 
 ## einfallen (to occur to, to think of)
 - sentence: Mir ist gerade eine gute Idee **eingefallen**.
