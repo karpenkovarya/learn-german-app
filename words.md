@@ -24,11 +24,6 @@
 - translation: Can we postpone our meeting to next Tuesday?
 - highlight: **auf** + Akk. (to a date) · **um** + Akk. (by an amount of time)
 
-## sich Mühe geben
-- sentence: **Gib dir** doch ein bisschen mehr **Mühe** mit deiner Handschrift!
-- translation: Make a bit more effort with your handwriting!
-- highlight: sich (**Dat.**) Mühe **mit** + Dat. geben
-
 ## wahrnehmen (to perceive, to notice)
 - sentence: Viele Menschen **nehmen** den Lärm in der Stadt gar nicht mehr **wahr**.
 - translation: Many people no longer even notice the noise in the city.
@@ -48,11 +43,6 @@
 ## zuverlässig
 - sentence: Unsere Babysitterin ist absolut **zuverlässig**, sie kommt nie zu spät.
 - translation: Our babysitter is completely reliable; she's never late.
-
-## die Folgen
-- sentence: Diese Entscheidung wird ernste **Folgen** für das ganze Team haben.
-- translation: This decision will have serious consequences for the whole team.
-- highlight: Folgen **für** + Akk. haben · etwas **zur** Folge haben
 
 ## die Vereinbarung
 - sentence: Wenn Sie regelmäßig im Homeoffice arbeiten möchten, müssen wir eine **Vereinbarung** treffen.
@@ -94,10 +84,6 @@
 - sentence: Sie müssen alle Unterlagen bis zum 15. Dezember beim Finanzamt **einreichen**.
 - translation: You must submit all documents to the tax office by 15 December.
 - highlight: etwas **bei** + Dat. einreichen
-
-## einrichten (to furnish)
-- sentence: Wir haben die neue Wohnung ganz minimalistisch **eingerichtet**.
-- translation: We furnished the new flat in a very minimalist style.
 
 ## einrichten (to set up)
 - sentence: Kannst du mir helfen, das neue E-Mail-Konto **einzurichten**?
@@ -141,10 +127,6 @@
 - sentence: Sie hat für ihre Arbeit endlich die **Anerkennung** bekommen, die sie verdient.
 - translation: She finally got the recognition she deserves for her work.
 - highlight: Anerkennung **für** + Akk.
-
-## die Anerkennung (official recognition of qualifications)
-- sentence: Die **Anerkennung** meines ausländischen Abschlusses hat fast ein Jahr gedauert.
-- translation: Getting my foreign degree recognized took almost a year.
 
 ## bevorzugen (to prefer)
 - sentence: Ich **bevorzuge** Zugreisen, weil ich unterwegs lesen kann.
@@ -208,11 +190,6 @@
 - translation: I can easily imagine staying in Berlin for good.
 - highlight: sich (**Dat.**) etwas vorstellen
 
-## sich vorstellen (to introduce oneself, to have a job interview)
-- sentence: Nächste Woche **stelle** ich **mich** bei einer Galerie in Mitte **vor**.
-- translation: Next week I have an interview at a gallery in Mitte.
-- highlight: sich (**Akk.**) **bei** + Dat. vorstellen
-
 ## beantragen
 - sentence: Ich muss bis Ende des Monats einen neuen Reisepass **beantragen**.
 - translation: I have to apply for a new passport by the end of the month.
@@ -228,20 +205,12 @@
 - translation: Here you'll find an overview of all courses next semester.
 - highlight: eine Übersicht **über** + Akk.
 
-## die Übersicht verlieren (to lose track)
-- sentence: Bei so vielen Terminen verliere ich langsam die **Übersicht**.
-- translation: With so many appointments, I'm slowly losing track.
-
 ## der Überblick (overview, general picture)
 - sentence: Der Vortrag gibt einen guten **Überblick** über die Geschichte Berlins.
 - translation: The talk gives a good overview of Berlin's history.
 - highlight: einen Überblick **über** + Akk.
 
 # Deck 3
-
-## den Überblick verlieren (to lose track)
-- sentence: Bei all den Formularen habe ich völlig den **Überblick** verloren.
-- translation: With all these forms, I've completely lost track.
 
 ## übersehen
 - sentence: Entschuldigung, ich habe Ihre E-Mail leider **übersehen**.
@@ -273,11 +242,6 @@
 - sentence: Ich muss mir meine Zeit besser **einteilen**.
 - translation: I need to manage my time better.
 - highlight: sich (**Dat.**) etwas einteilen
-
-## einteilen (to assign, to schedule)
-- sentence: Am Wochenende bin ich für die Frühschicht **eingeteilt**.
-- translation: I'm scheduled for the early shift at the weekend.
-- highlight: jemanden **für** + Akk. einteilen
 
 ## sich weigern
 - sentence: Sie hat **sich geweigert**, den Vertrag zu unterschreiben.
@@ -366,23 +330,10 @@
 - sentence: Der erste Tag in der neuen Stadt war unglaublich **aufregend**.
 - translation: The first day in the new city was incredibly exciting.
 
-## zusammenstellen
-- sentence: Ich habe eine Liste mit allen wichtigen Vokabeln **zusammengestellt**.
-- translation: I've put together a list of all the important vocabulary.
-
 ## verlangen (to demand, to ask for, to charge)
 - sentence: Der Vermieter **verlangt** drei Monatsmieten als Kaution.
 - translation: The landlord is asking for three months' rent as a deposit.
 - highlight: etwas **von** + Dat. verlangen
-
-## verlangen (to require)
-- sentence: Diese Stelle **verlangt** viel Flexibilität und Geduld.
-- translation: This job requires a lot of flexibility and patience.
-
-## verlangen nach (to ask for someone)
-- sentence: Am Telefon hat jemand nach Ihnen **verlangt**.
-- translation: Someone on the phone asked for you.
-- highlight: **nach** + Dat. verlangen
 
 ## behalten (to keep)
 - sentence: **Behalten** Sie den Rest!
@@ -432,10 +383,6 @@
 - sentence: Der **Inhalt** des Pakets war leider beschädigt.
 - translation: Unfortunately, the contents of the parcel were damaged.
 
-## der Inhalt (content, subject matter)
-- sentence: Können Sie den **Inhalt** des Textes kurz zusammenfassen?
-- translation: Can you briefly summarize the content of the text?
-
 ## verwenden (to use)
 - sentence: Für meine Collagen **verwende** ich alte Zeitungen und Fotos.
 - translation: I use old newspapers and photos for my collages.
@@ -448,7 +395,7 @@
 
 ## wiedergeben (to reproduce in words)
 - sentence: **Geben** Sie den Inhalt des Textes mit eigenen Worten **wieder**.
-- translation: Summarize the content of the text in your own words.
+- translation: Repeat the content of the text in your own words.
 
 ## wiedergeben (to capture, to reflect)
 - sentence: Das Foto **gibt** die Stimmung des Abends perfekt **wieder**.
@@ -473,11 +420,6 @@
 - translation: What is the film's message, actually?
 
 # Deck 5
-
-## die Aussage (testimony)
-- sentence: Die Zeugin hat bei der Polizei eine **Aussage** gemacht.
-- translation: The witness made a statement to the police.
-- highlight: eine Aussage **machen**
 
 ## vermuten
 - sentence: Ich **vermute**, dass der Zug wieder Verspätung hat.
@@ -520,10 +462,6 @@
 - sentence: Am Bahnhof haben wir **uns** von unseren Freunden **verabschiedet**.
 - translation: We said goodbye to our friends at the station.
 - highlight: sich **von** + Dat. verabschieden
-
-## verabschieden (to see someone off)
-- sentence: Nach dreißig Jahren wurde sie mit einer großen Feier in den Ruhestand **verabschiedet**.
-- translation: After thirty years, she was given a big farewell party for her retirement.
 
 ## verabschieden (to pass a law)
 - sentence: Der Bundestag hat das Gesetz **verabschiedet**.
@@ -697,32 +635,9 @@
 
 # Deck 6
 
-## das Opfer (victim)
-- sentence: Die **Opfer** des Unfalls wurden sofort ins Krankenhaus gebracht.
-- translation: The victims of the accident were taken to hospital immediately.
-- highlight: always neuter: **das** Opfer (also for women and men)
-
-## zum Opfer fallen (to fall victim to)
-- sentence: Das alte Kino ist dem Bauboom zum **Opfer** gefallen.
-- translation: The old cinema fell victim to the construction boom.
-- highlight: einer Sache (**Dat.**) **zum** Opfer fallen
-
-## das Opfer (sacrifice)
-- sentence: Für ihre Kunst hat sie viele **Opfer** gebracht.
-- translation: She made many sacrifices for her art.
-- highlight: Opfer **bringen**
-
-## der Bösewicht, die Bösewichte
-- sentence: In vielen Märchen ist die Stiefmutter der **Bösewicht**.
-- translation: In many fairy tales, the stepmother is the villain.
-
 ## verwirrt
 - sentence: Nach der langen Erklärung war ich noch **verwirrter** als vorher.
 - translation: After the long explanation, I was even more confused than before.
-
-## tatsächlich (actually, really)
-- sentence: Ich dachte, der Kurs fällt aus, aber er hat **tatsächlich** stattgefunden.
-- translation: I thought the class was cancelled, but it actually took place.
 
 ## tatsächlich (actual, adjective)
 - sentence: Die **tatsächlichen** Kosten waren viel höher als geplant.
@@ -941,14 +856,6 @@
 - sentence: Sie **bezieht** seit drei Monaten Arbeitslosengeld.
 - translation: She has been receiving unemployment benefit for three months.
 
-## beziehen (to move into)
-- sentence: Wir **beziehen** im Januar eine neue Wohnung.
-- translation: We're moving into a new flat in January.
-
-## beziehen (to put fresh sheets on)
-- sentence: Ich muss noch das Bett **beziehen**.
-- translation: I still need to change the bed.
-
 ## die Unannehmlichkeiten
 - sentence: Wir bitten, die **Unannehmlichkeiten** zu entschuldigen.
 - translation: We apologize for the inconvenience.
@@ -972,7 +879,7 @@
 
 ## erstellen
 - sentence: Ich habe eine Präsentation für das Meeting **erstellt**.
-- translation: I've prepared a presentation for the meeting.
+- translation: I've created a presentation for the meeting.
 
 ## veröffentlichen
 - sentence: Sie hat letztes Jahr ihren ersten Roman **veröffentlicht**.
@@ -989,8 +896,8 @@
 # B2 deck 2
 
 ## erraten
-- sentence: Du **errätst** nie, wen ich gestern getroffen habe!
-- translation: You'll never guess who I met yesterday!
+- sentence: Sie hat sofort **erraten**, was in dem Paket war.
+- translation: She guessed straight away what was in the parcel.
 
 ## sich benehmen
 - sentence: Er hat **sich** auf der Feier unmöglich **benommen**.
@@ -1014,15 +921,6 @@
 - sentence: Ich versuche, **mich** ausgewogen zu **ernähren**.
 - translation: I try to eat a balanced diet.
 
-## ernähren (to support a family)
-- sentence: Mit seinem Gehalt muss er eine ganze Familie **ernähren**.
-- translation: He has to support a whole family on his salary.
-
-## sich ernähren von (to make a living from)
-- sentence: Viele Künstler können **sich** von ihrer Kunst allein nicht **ernähren**.
-- translation: Many artists can't make a living from their art alone.
-- highlight: sich **von** + Dat. ernähren
-
 ## herstellen (to produce, to make)
 - sentence: Ich **stelle** meine Farben selbst aus Pigmenten und Öl **her**.
 - translation: I make my own paints from pigments and oil.
@@ -1041,10 +939,6 @@
 - sentence: Im Kurs helfen wir uns **gegenseitig** bei den Hausaufgaben.
 - translation: In class, we help each other with our homework.
 
-## auf Gegenseitigkeit beruhen
-- sentence: Die Sympathie beruht auf **Gegenseitigkeit**.
-- translation: The liking is mutual.
-
 ## sich einstellen auf (to prepare for, to adjust to)
 - sentence: Wir müssen **uns** auf längere Wartezeiten **einstellen**.
 - translation: We have to be prepared for longer waits.
@@ -1059,18 +953,10 @@
 - translation: I set the alarm for 7.
 - highlight: **auf** + Akk. einstellen
 
-## einstellen (to stop, to discontinue)
-- sentence: Der Betrieb wurde **eingestellt**.
-- translation: Operations were stopped.
-
 ## die Einstellung (attitude)
 - sentence: Mit einer positiven **Einstellung** geht vieles leichter.
 - translation: With a positive attitude, a lot of things are easier.
 - highlight: die Einstellung **zu** + Dat.
-
-## die Einstellungen (settings)
-- sentence: Das findest du in den **Einstellungen** deines Handys.
-- translation: You'll find that in your phone's settings.
 
 # B2 deck 3
 
@@ -1081,10 +967,6 @@
 ## laufend (ongoing, current)
 - sentence: Die **laufenden** Kosten für die Wohnung sind ziemlich hoch.
 - translation: The running costs for the flat are pretty high.
-
-## laufend (constantly)
-- sentence: Das Telefon klingelt **laufend**, ich kann mich nicht konzentrieren.
-- translation: The phone keeps ringing; I can't concentrate.
 
 ## auf dem Laufenden halten (to keep someone posted)
 - sentence: Ich halte dich auf dem **Laufenden**.
@@ -1132,15 +1014,6 @@
 - sentence: Er ist zu **faul**, sein Zimmer aufzuräumen.
 - translation: He's too lazy to tidy his room.
 
-## faul (rotten)
-- sentence: Die Äpfel in der Schale sind leider schon **faul**.
-- translation: Unfortunately, the apples in the bowl are already rotten.
-
-## umkehren (to turn back)
-- sentence: Wegen des Schneesturms mussten wir **umkehren**.
-- translation: Because of the snowstorm, we had to turn back.
-- highlight: Perfekt mit **sein**: wir sind umgekehrt
-
 ## umkehren (to reverse)
 - sentence: Wenn man die Reihenfolge **umkehrt**, ändert sich die Bedeutung.
 - translation: If you reverse the order, the meaning changes.
@@ -1166,11 +1039,6 @@
 - sentence: Was **fällt** dir **ein**, so mit mir zu sprechen?
 - translation: How dare you talk to me like that?
 
-## das Gleichgewicht (physical balance)
-- sentence: Auf dem Eis habe ich plötzlich das **Gleichgewicht** verloren.
-- translation: I suddenly lost my balance on the ice.
-- highlight: das Gleichgewicht **halten** / **verlieren**
-
 ## das Gleichgewicht (balance between things)
 - sentence: Es ist nicht leicht, ein **Gleichgewicht** zwischen Arbeit und Familie zu finden.
 - translation: It's not easy to find a balance between work and family.
@@ -1193,11 +1061,6 @@
 - sentence: Für Rückfragen stehe ich Ihnen gerne zur **Verfügung**.
 - translation: I'm happy to answer any further questions.
 - highlight: jemandem (**Dat.**) zur Verfügung stehen
-
-## zur Verfügung stellen (to provide)
-- sentence: Die Firma stellt allen Mitarbeitern einen Laptop zur **Verfügung**.
-- translation: The company provides all employees with a laptop.
-- highlight: jemandem (**Dat.**) etwas zur Verfügung stellen
 
 ## das Bedürfnis (need)
 - sentence: Gute Lehrer gehen auf die **Bedürfnisse** ihrer Schüler ein.
@@ -1237,7 +1100,7 @@
 
 ## die Voraussetzung, die Voraussetzungen
 - sentence: Gute Deutschkenntnisse sind **Voraussetzung** für diese Stelle.
-- translation: Good German is a requirement for this job.
+- translation: Good German is a prerequisit for this job.
 - highlight: Voraussetzung **für** + Akk. · **unter** der Voraussetzung, dass …
 
 ## die Anforderung, die Anforderungen
