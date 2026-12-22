@@ -1126,7 +1126,7 @@
 - translation: I'd like to point out that the deadline expires on Friday.
 - highlight: **auf** + Akk. hinweisen · darauf hinweisen, dass …
 
-# B2 deck 4
+# B2 deck 5
 
 ## nachhaltig (sustainable)
 - sentence: Ich versuche, **nachhaltiger** zu leben und weniger Plastik zu kaufen.
@@ -1191,6 +1191,8 @@
 ## die Erleichterung (relief, release)
 - sentence: Nach der Prüfung spürte ich eine große **Erleichterung**.
 - translation: After the exam, I felt a great sense of relief.
+
+# B2 deck 6
 
 ## aufwenden
 - sentence: Sie hat viel Zeit und Energie für dieses Projekt **aufgewendet**.
