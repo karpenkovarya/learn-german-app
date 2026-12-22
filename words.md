@@ -1126,4 +1126,134 @@
 - translation: I'd like to point out that the deadline expires on Friday.
 - highlight: **auf** + Akk. hinweisen · darauf hinweisen, dass …
 
+# B2 deck 4
+
+## nachhaltig (sustainable)
+- sentence: Ich versuche, **nachhaltiger** zu leben und weniger Plastik zu kaufen.
+- translation: I'm trying to live more sustainably and buy less plastic.
+
+## nachhaltig (lasting)
+- sentence: Die Reise hat einen **nachhaltigen** Eindruck bei mir hinterlassen.
+- translation: The trip left a lasting impression on me.
+
+## mitsprechen (to have a say)
+- sentence: Die Mitarbeiter wollen bei wichtigen Entscheidungen **mitsprechen**.
+- translation: The employees want to have a say in important decisions.
+- highlight: **bei** + Dat. mitsprechen
+
+## mitsprechen (to repeat along)
+- sentence: Hören Sie zu und **sprechen** Sie die Sätze laut **mit**.
+- translation: Listen and repeat the sentences out loud.
+
+## beruhen auf
+- sentence: Der Film **beruht** auf einer wahren Geschichte.
+- translation: The film is based on a true story.
+- highlight: **auf** + **Dat.** (unusual: not Akk.)
+
+## betragen
+- sentence: Die Miete **beträgt** 950 Euro warm.
+- translation: The rent is 950 euros including utilities.
+
+## die Verantwortung
+- sentence: Ich übernehme die volle **Verantwortung** für den Fehler.
+- translation: I take full responsibility for the mistake.
+- highlight: Verantwortung **für** + Akk. übernehmen / tragen
+
+## auf eigene Verantwortung (at your own risk)
+- sentence: Baden im See auf eigene **Verantwortung**.
+- translation: Swimming in the lake at your own risk.
+
+## loslassen (to let go)
+- sentence: Es ist schwer, die Vergangenheit **loszulassen**.
+- translation: It's hard to let go of the past.
+
+## freilassen (to set free)
+- sentence: Die Geiseln wurden gestern **freigelassen**.
+- translation: The hostages were released yesterday.
+
+## entlassen (to release from prison)
+- sentence: Er wurde nach drei Jahren aus dem Gefängnis **entlassen**.
+- translation: He was released from prison after three years.
+- highlight: **aus** + Dat. entlassen werden
+
+## herausbringen (to release an album, book or product)
+- sentence: Die Band **bringt** im Frühling ein neues Album **heraus**.
+- translation: The band is releasing a new album in the spring.
+
+## erscheinen (to come out)
+- sentence: Der Film **erscheint** im März.
+- translation: The film comes out in March.
+
+## freigeben (to release, to approve)
+- sentence: Die Stadt hat die Gelder für das Projekt **freigegeben**.
+- translation: The city released the funds for the project.
+
+## die Erleichterung (relief, release)
+- sentence: Nach der Prüfung spürte ich eine große **Erleichterung**.
+- translation: After the exam, I felt a great sense of relief.
+
+## aufwenden
+- sentence: Sie hat viel Zeit und Energie für dieses Projekt **aufgewendet**.
+- translation: She put a lot of time and energy into this project.
+- highlight: Zeit/Geld **für** + Akk. aufwenden
+
+## eingehen auf (to respond to)
+- sentence: Leider ist er auf meine Frage gar nicht **eingegangen**.
+- translation: Unfortunately, he didn't respond to my question at all.
+- highlight: **auf** + Akk. eingehen · Perfekt mit **sein**
+
+## eingehen (to arrive, to be received)
+- sentence: Ihre Zahlung ist am 15. Dezember bei uns **eingegangen**.
+- translation: Your payment was received on 15 December.
+
+## eingehen (to take a risk, to make a compromise)
+- sentence: Mit der Selbstständigkeit bin ich ein großes Risiko **eingegangen**.
+- translation: Going freelance, I took a big risk.
+- highlight: ein Risiko / einen Kompromiss eingehen
+
+## eingehen (to die, of plants)
+- sentence: Meine Basilikumpflanze ist **eingegangen**.
+- translation: My basil plant died.
+
+## eingehen (to shrink, of clothes)
+- sentence: Der Pullover ist beim Waschen **eingegangen**.
+- translation: The jumper shrank in the wash.
+
+## die Erwartung, die Erwartungen
+- sentence: Obwohl ich keine großen **Erwartungen** an die Ausstellung gehabt hatte, wurden diese bei Weitem übertroffen.
+- translation: Although I hadn't had high expectations of the exhibition, they were far exceeded.
+- highlight: Erwartungen **an** + Akk. haben · Erwartungen erfüllen / übertreffen
+
+## unerwartet
+- sentence: Als mir die Galerie völlig **unerwartet** eine Einzelausstellung anbot, wusste ich zunächst nicht, was ich sagen sollte.
+- translation: When the gallery quite unexpectedly offered me a solo exhibition, at first I didn't know what to say.
+
+## gelten (to apply, to be valid)
+- sentence: Die neue Regelung, die ab Januar **gilt**, betrifft vor allem Selbstständige.
+- translation: The new regulation, which applies from January, mainly affects self-employed people.
+- highlight: **für** + Akk. gelten
+
+## gelten als (to be regarded as)
+- sentence: Berlin **gilt** als eine der kreativsten Städte Europas.
+- translation: Berlin is regarded as one of the most creative cities in Europe.
+- highlight: **als** + Nom. gelten
+
+## gelingen
+- sentence: Erst nachdem ich monatelang daran gearbeitet hatte, **gelang** es mir, die richtige Farbmischung für die Serie zu finden.
+- translation: Only after I had worked on it for months did I manage to find the right colour mix for the series.
+- highlight: es gelingt jemandem (**Dat.**) · Perfekt mit **sein**
+
+## meiden
+- sentence: Seit dem Streit **meidet** er jede Situation, in der er seinem ehemaligen Kollegen begegnen könnte.
+- translation: Since the argument, he has avoided every situation in which he might run into his former colleague.
+
+## befehlen
+- sentence: Der Offizier **befahl** den Soldaten, die Brücke zu sichern, obwohl er wusste, wie gefährlich der Einsatz sein würde.
+- translation: The officer ordered the soldiers to secure the bridge, although he knew how dangerous the mission would be.
+- highlight: jemandem (**Dat.**) befehlen, etwas zu tun
+
+## geschehen
+- sentence: Was in jener Nacht wirklich **geschehen** ist, wird wohl für immer ein Rätsel bleiben.
+- translation: What really happened that night will probably remain a mystery forever.
+- highlight: jemandem (**Dat.**) geschehen · Perfekt mit **sein**
 
